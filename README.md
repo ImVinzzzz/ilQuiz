@@ -152,6 +152,14 @@ Le immagini di **M2 (Scossa!)** e **M3 (Quante ne Sai?)** non sono più file del
 
 ## ✏️ Personalizzazione
 
+### Titolo e descrizione delle manche
+Il titolo e la descrizione mostrati nella schermata introduttiva di ogni manche (e il titolo nell'intestazione durante il gioco) **non sono "fissati" nel codice: si leggono dal JSON della sessione**.
+- `manche1.json` … `manche5.json` — campi `titolo` e `descrizione`
+- `finale.json` — campo `titolo` e, facoltativo, `descrizione` (se manca, il gioco usa un testo di ripiego)
+- Per andare a capo nella descrizione usa `\n` nel JSON
+- Se un campo manca o è vuoto, `script.js` (`introMeta`) usa un testo di ripiego generico
+- Dopo aver modificato un JSON rigenera il bundle: `node scripts/build-local-data.js`
+
 ### Cambiare le domande (M1)
 Nel file `data/manche1.json`, array `domande`, ogni oggetto ha:
 - `testo` — testo della domanda
@@ -162,6 +170,7 @@ Nel file `data/manche2.json`, array `personaggi`:
 - Il personaggio con `"ha_vinto_nobel": false` è quello da non dire
 - Attualmente è **Umberto Eco** (unico senza Nobel reale)
 - `immagine` — URL assoluto `https://…` (consigliato) oppure percorso relativo `assets/images/...`; può essere vuoto
+- Su desktop l'immagine è mostrata in formato **16:9**, ritagliata al centro senza deformarla (su telefono resta una fascia larga); conviene scegliere foto orizzontali con il soggetto al centro
 
 ### Cambiare le materie (M3)
 Nel file `data/manche3.json`, array `rounds`:
@@ -206,5 +215,6 @@ Nel file `data/finale.json`:
 - **CSS Custom Properties** — palette e transizioni centralizzate
 - **FontAwesome 6.5.1** via CDN
 - **Google Fonts** — Bebas Neue (titoli) + Nunito (corpo)
+- **Testi delle manche dai dati** — titoli e descrizioni delle schermate introduttive arrivano dai JSON di sessione (`introMeta` e `aggiornaEtichetteManche()` in `script.js`); i testi in `index.html` sono solo segnaposto
 - I suoni vengono riprodotti con `audio.play()` (silenzioso se i file mancano)
 - Le immagini di M2 e M3 possono essere URL esterni: `impostaImmagine()` in `script.js` le carica con `referrerPolicy = no-referrer` e le nasconde se mancano o danno errore

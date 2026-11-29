@@ -98,6 +98,48 @@ function fadeIn(el, delay = 0) {
 /* -------------------------------------------------- */
 /* CARICAMENTO DATI JSON                               */
 /* -------------------------------------------------- */
+/* Quando index.html si apre con doppio clic (file://) il browser blocca
+   fetch() sui file JSON. In quel caso i dati vengono letti dal bundle
+   data/local-bundle.js (generato da scripts/build-local-data.js), caricato
+   come <script>, che funziona anche da file://. Online si usa fetch(). */
+const APERTO_DA_FILE = window.location.protocol === "file:";
+let bundleLocalePromise = null;
+
+function caricaBundleLocale() {
+  if (window.ILQUIZ_LOCAL_DATA) return Promise.resolve(window.ILQUIZ_LOCAL_DATA);
+  if (!bundleLocalePromise) {
+    bundleLocalePromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "data/local-bundle.js";
+      script.onload = () => window.ILQUIZ_LOCAL_DATA
+        ? resolve(window.ILQUIZ_LOCAL_DATA)
+        : reject(new Error("data/local-bundle.js non contiene dati"));
+      script.onerror = () => reject(new Error("Impossibile caricare data/local-bundle.js"));
+      document.head.appendChild(script);
+    });
+  }
+  return bundleLocalePromise;
+}
+
+/** Legge un file dati: "data/index.json" oppure "data/<sessione>/<manche>.json" */
+async function leggiDati(percorso) {
+  if (!APERTO_DA_FILE) {
+    const res = await fetch(percorso);
+    if (!res.ok) throw new Error("Impossibile caricare " + percorso);
+    return res.json();
+  }
+
+  const bundle = await caricaBundleLocale();
+  const match = percorso.match(/^data\/(?:([^/]+)\/)?([^/]+)\.json$/);
+  if (!match) throw new Error("Percorso dati non valido: " + percorso);
+  const [, sessione, nomeFile] = match;
+  const valore = sessione
+    ? bundle.sessions?.[sessione]?.[nomeFile]
+    : (nomeFile === "index" ? bundle.index : undefined);
+  if (valore === undefined) throw new Error("Dati non presenti nel bundle: " + percorso);
+  return valore;
+}
+
 async function caricaDati(sessioneId) {
   const percorsi = {
     manche1: "data/" + sessioneId + "/manche1.json",
@@ -109,20 +151,15 @@ async function caricaDati(sessioneId) {
   };
 
   const entries = await Promise.all(
-    Object.entries(percorsi).map(async ([chiave, percorso]) => {
-      const res = await fetch(percorso);
-      if (!res.ok) throw new Error("Impossibile caricare " + percorso);
-      return [chiave, await res.json()];
-    })
+    Object.entries(percorsi).map(async ([chiave, percorso]) => [chiave, await leggiDati(percorso)])
   );
 
   dati = Object.fromEntries(entries);
+  aggiornaEtichetteManche();
 }
 
 async function caricaElencoSessioni() {
-  const res = await fetch("data/index.json");
-  if (!res.ok) throw new Error("Impossibile caricare l'elenco delle sessioni");
-  sessioniDisponibili = await res.json();
+  sessioniDisponibili = await leggiDati("data/index.json");
 
   const select = document.getElementById("select-sessione");
   if (select) {
@@ -151,6 +188,12 @@ function initConfig() {
   if (btnConferma) {
     btnConferma.addEventListener("click", async () => {
       const select = document.getElementById("select-sessione");
+      if (select && !select.value) {
+        alert(APERTO_DA_FILE
+          ? "Nessuna sessione disponibile: manca data/local-bundle.js.\nEsegui: node scripts/build-local-data.js"
+          : "Nessuna sessione disponibile: impossibile leggere data/index.json.");
+        return;
+      }
       if (select) {
         sessioneSelezionata = select.value;
         try {
@@ -172,50 +215,76 @@ function initConfig() {
 /* ====================================================
    SCHERMATA INTRODUTTIVA MANCHE
    ==================================================== */
+/* Titolo e descrizione mostrati nell'intro (e nell'intestazione di ogni manche)
+   vengono letti dal JSON della sessione (campi `titolo` e `descrizione`).
+   I testi qui sotto sono solo un ripiego se il JSON non li contiene. */
 const introMeta = {
   1: {
     num:   'MANCHE 1',
+    chiave: 'manche1',
     title: 'Correva l\'Anno',
-    desc:  'Quattro anni, dieci domande. <br> Scegli l\'anno giusto!',
+    desc:  'Quattro anni, dieci domande.\nScegli l\'anno giusto!',
     avvia: initM1
   },
   2: {
     num:   'MANCHE 2',
+    chiave: 'manche2',
     title: 'Scossa!',
-    desc:  'Hanno tutti vinto il Nobel… tranne uno. <br> Riesci a trovarlo senza dirlo?',
+    desc:  'Hanno tutti qualcosa in comune… tranne uno.\nRiesci a trovarlo senza dirlo?',
     avvia: initM2
   },
   3: {
     num:   'MANCHE 3',
+    chiave: 'manche3',
     title: 'Quante ne Sai?',
-    desc:  'Due round, dodici domande. <br> Accumula più punti possibile!',
+    desc:  'Due round, dodici domande.\nAccumula più punti possibile!',
     avvia: initM3
   },
   4: {
     num:   'MANCHE 4',
+    chiave: 'manche4',
     title: 'Domande a Raffica',
-    desc:  'Hai 180 secondi per rispondere <br> a 50 domande. <br> Ogni risposta corretta vale 2.000 punti!',
+    desc:  'Hai 180 secondi per rispondere a 50 domande.\nOgni risposta corretta vale 2.000 punti!',
     avvia: initM4
   },
   5: {
     num:   'MANCHE 5',
+    chiave: 'manche5',
     title: 'Vero o Falso?',
-    desc:  '90 secondi per rispondere <br> a 25 domande Vero o Falso. <br> Ogni risposta corretta vale 2.000 punti!',
+    desc:  '90 secondi per rispondere a 25 domande Vero o Falso.\nOgni risposta corretta vale 2.000 punti!',
     avvia: initM5
   },
   6: {
     num:   'MANCHE FINALE',
+    chiave: 'finale',
     title: 'Ghigliottina',
-    desc:  'Il momento della verità. <br> Scegli gli indizi giusti <br> e indovina la parola che li lega!',
+    desc:  'Il momento della verità.\nScegli gli indizi giusti e indovina la parola che li lega!',
     avvia: initM6
   }
 };
 
+/* Testo non vuoto dal JSON della manche, altrimenti il ripiego. */
+function testoManche(n, campo, ripiego) {
+  const valore = dati && dati[introMeta[n].chiave] && dati[introMeta[n].chiave][campo];
+  return (typeof valore === 'string' && valore.trim()) ? valore.trim() : ripiego;
+}
+
+/* Intestazioni di gioco ("1. Correva l'Anno", …) dai titoli del JSON. */
+function aggiornaEtichetteManche() {
+  const schermate = { 1: 'screen-m1', 2: 'screen-m2', 3: 'screen-m3', 4: 'screen-m4', 5: 'screen-m5', 6: 'screen-m6' };
+  Object.entries(schermate).forEach(([n, id]) => {
+    const el = document.querySelector('#' + id + ' .game-manche-label');
+    if (!el) return;
+    const titolo = testoManche(Number(n), 'titolo', introMeta[n].title);
+    el.textContent = Number(n) === 6 ? titolo : n + '. ' + titolo;
+  });
+}
+
 function mostraIntroManche(n) {
   const meta = introMeta[n];
   document.getElementById('intro-manche-num').textContent = meta.num;
-  document.getElementById('intro-title').textContent       = meta.title;
-  document.getElementById('intro-desc').innerHTML          = meta.desc;
+  document.getElementById('intro-title').textContent       = testoManche(n, 'titolo', meta.title);
+  document.getElementById('intro-desc').textContent        = testoManche(n, 'descrizione', meta.desc);
 
   // Rimpiazza il listener del bottone ad ogni chiamata
   const btn = document.getElementById('btn-avvia');
@@ -368,6 +437,32 @@ function initM2() {
   });
 }
 
+/* -------------------------------------------------- */
+/* IMMAGINI (M2 e M3)                                  */
+/* -------------------------------------------------- */
+/* `immagine` nei JSON può essere un URL assoluto (https://...), da incollare
+   nell'editor, oppure un percorso relativo al progetto (assets/images/...)
+   per le sessioni più vecchie. Se manca o non si carica, l'immagine viene
+   nascosta e il gioco prosegue normalmente.
+   no-referrer: molti siti bloccano l'uso diretto (hotlink) se vedono
+   come referrer il dominio del gioco. */
+function impostaImmagine(img, url, alt) {
+  const src = (url || '').trim();
+  img.onerror = null;
+  img.alt = alt || '';
+
+  if (!src) {
+    img.removeAttribute('src');
+    img.classList.add('hidden');
+    return;
+  }
+
+  img.referrerPolicy = 'no-referrer';
+  img.classList.remove('hidden');
+  img.onerror = () => img.classList.add('hidden');
+  img.src = src;
+}
+
 function costruisciBottoniM2() {
   const container = document.getElementById('m2-buttons');
   container.innerHTML = '';
@@ -391,8 +486,7 @@ function onClickPersonaggioM2(idx, btn) {
   const bioImg  = document.getElementById('m2-bio-img');
   const bioText = document.getElementById('m2-bio-text');
 
-  bioImg.src         = p.immagine;
-  bioImg.alt         = p.nome;
+  impostaImmagine(bioImg, p.immagine, p.nome);
   bioText.innerHTML  = `<strong>${p.nome}</strong><br>${p.bio}`;
   bioBox.classList.remove('hidden');
   // Re-trigger animazione
@@ -517,8 +611,7 @@ function apriModaleM3(idx, btnMateria) {
 
   document.getElementById('modal-subject-name').textContent   = m.nome;
   document.getElementById('modal-subject-points').textContent = `${m.punti.toLocaleString('it-IT')} pt`;
-  document.getElementById('modal-img').src                    = m.immagine;
-  document.getElementById('modal-img').alt                    = m.nome;
+  impostaImmagine(document.getElementById('modal-img'), m.immagine, m.nome);
   document.getElementById('modal-question').textContent       = m.domanda;
 
   // Risposte
@@ -1061,12 +1154,12 @@ function fineGhigliottina(vittoria) {
 document.addEventListener('DOMContentLoaded', async () => {
   try {
     await caricaElencoSessioni();
-    initHome();
-    initConfig();
-    mostraSchermata('screen-home');
   } catch (err) {
     console.error('Errore nel caricamento delle sessioni:', err);
-    // Fallback: mostra comunque la home
-    mostraSchermata('screen-home');
   }
+  // I listener vanno agganciati SEMPRE: se l'elenco sessioni non si carica,
+  // la home deve comunque rispondere al clic (la conferma segnalerà il problema).
+  initHome();
+  initConfig();
+  mostraSchermata('screen-home');
 });

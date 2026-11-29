@@ -178,6 +178,7 @@ html, body {
   color: rgba(240,244,255,.65);
   max-width: 420px;
   line-height: 1.6;
+  white-space: pre-line; /* rispetta gli a capo (\n) del testo nel JSON */
 }
 
 /* ================================================
@@ -389,9 +390,20 @@ html, body {
 .m1-footer {
   padding: 1.5rem 2rem 2rem;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
   flex-shrink: 0;
 }
+/* Spazio riservato al bottone "Domanda successiva", sopra i bottoni degli anni:
+   evita che i bottoni degli anni si spostino quando il bottone compare */
+.m1-next-slot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.m1-next-slot .btn-next { align-self: auto; }
 .year-buttons {
   display: flex;
   gap: 1rem;
@@ -504,16 +516,27 @@ html, body {
   flex-direction: column;
   animation: fadeInUp .4s ease forwards;
 }
+/* Desktop: immagine in formato 16:9, ritagliata (object-fit: cover) per non deformarla.
+   La larghezza è limitata in modo che l'altezza lasci posto a regola e descrizione
+   senza dover scorrere la pagina (440px = intestazione, regola, testo e margini). */
 .m2-bio-box img {
-  width: 100%;
-  height: 180px;
+  display: block;
+  width: min(100%, max(calc((100dvh - 440px) * 16 / 9), 430px));
+  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  margin: 1.2rem auto 0;
+  border-radius: var(--radius-md);
 }
 .m2-bio-text {
-  padding: 1rem 1.2rem;
-  font-size: .95rem;
+  padding: 1.2rem 1.8rem 1.5rem;
+  font-size: 1.4rem;
   line-height: 1.6;
-  color: rgba(240,244,255,.8);
+  color: rgba(240,244,255,.85);
+}
+.m2-bio-text strong {
+  font-size: 1.25em;
+  color: var(--bianco);
 }
 
 /* ================================================
@@ -1186,7 +1209,20 @@ html, body {
   }
 
   .m2-bio-box img {
+    width: 100%;
     height: clamp(120px, 28dvh, 180px);
+    aspect-ratio: auto;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .m2-bio-text {
+    padding: 1rem 1.2rem;
+    font-size: .95rem;
+  }
+
+  .m2-bio-text strong {
+    font-size: inherit;
   }
 
   .m3-main,
