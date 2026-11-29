@@ -322,13 +322,76 @@
       cursor: pointer;
     }
 
-    /* RIFERIMENTI RAPIDI */
-    .riferimento-immagine {
-      font-size: 0.85rem;
-      color: var(--oro);
-      font-style: italic;
-      margin-top: 0.25rem;
-      display: block;
+    /* IMMAGINI DA URL ASSOLUTO (M2 e M3) */
+    .img-url-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .img-url-wrap .input-control {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .img-url-preview {
+      flex: 0 0 auto;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 2px;
+      text-align: center;
+      font-size: 0.65rem;
+      line-height: 1.2;
+      color: rgba(240, 244, 255, .4);
+      background: var(--blu-notte);
+      border: 1px dashed rgba(240, 244, 255, .25);
+      border-radius: var(--radius-sm);
+    }
+
+    .img-url-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .img-url-preview.ok {
+      border: 1px solid #27ae60;
+    }
+
+    .img-url-preview.errore {
+      border: 1px solid #c0392b;
+      color: #e8756a;
+    }
+
+    /* CARICA QUIZ ESISTENTE */
+    .carica-esistente {
+      flex: 1 1 380px;
+      max-width: 640px;
+    }
+
+    .carica-esistente-riga {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .carica-esistente-riga select {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .carica-esito.ok {
+      color: #5fd38d;
+    }
+
+    .carica-esito.errore {
+      color: #e8756a;
     }
 
     /* RESPONSIVE */
@@ -368,9 +431,8 @@
     <div class="config-generale">
       <div class="input-group">
         <label for="destinatario-nome">Nome Destinatario / Tema</label>
-        <input type="text" id="destinatario-nome" class="input-control" placeholder="Es. noemi" value="noemi"
-          oninput="aggiornaAnteprimePercorsi()" />
-        <span class="helper-text">Una sola parola in minuscolo (determinerà la cartella in /data e /images).</span>
+        <input type="text" id="destinatario-nome" class="input-control" placeholder="Es. noemi" value="noemi" />
+        <span class="helper-text">Una sola parola in minuscolo (determinerà la cartella in /data). Le immagini di M2 e M3 non hanno cartelle: si inseriscono come URL assoluti.</span>
       </div>
     </div>
 
@@ -667,7 +729,17 @@
 
     <!-- CONTROLLI AZIONE -->
     <div class="controls-bar">
-      <div>
+      <div class="input-group carica-esistente">
+        <label for="carica-select">Modifica un quiz esistente (cartella /data)</label>
+        <div class="carica-esistente-riga">
+          <select id="carica-select" class="input-control" disabled>
+            <option value="">Caricamento elenco…</option>
+          </select>
+          <button type="button" id="carica-btn" class="btn-action btn-secondary" onclick="caricaQuizSelezionato()" disabled>
+            <i class="fa-solid fa-folder-open"></i> Carica nel form
+          </button>
+        </div>
+        <span id="carica-esito" class="helper-text carica-esito" role="status"></span>
         <p class="subtitle" style="margin: 0;">Dopo aver compilato, scarica lo zip.</p>
       </div>
       <div style="display: flex; gap: 1rem;">
@@ -682,7 +754,7 @@
 
   <script>
     /* ====================================================
-       GESTIONE SLUGGING NOMI PER IMMAGINI
+       GESTIONE NOME DESTINATARIO (SLUG)
        ==================================================== */
     function generaSlug(testo) {
       if (!testo) return "";
@@ -697,22 +769,54 @@
       return generaSlug(input ? input.value : "noemi");
     }
 
-    function aggiornaAnteprimePercorsi() {
-      const destinatario = ottieniNomeDestinatario();
 
-      // Aggiorna anteprime Manche 2
-      document.querySelectorAll(".m2-img-preview-label").forEach(label => {
-        const inputNome = label.closest(".card-riga").querySelector(".m2-nome-soggetto");
-        const slug = generaSlug(inputNome ? inputNome.value : "soggetto");
-        label.textContent = "assets/images/" + destinatario + "/m2_" + slug + ".jpg";
-      });
+    /* ====================================================
+       IMMAGINI DA URL ASSOLUTO (M2 e M3)
+       Le immagini non sono più file del progetto: si incolla il link
+       diretto (https://...) e il gioco le carica da lì, così non
+       occupano spazio sul deploy (es. Vercel).
+       ==================================================== */
+    function normalizzaUrlImmagine(valore) {
+      return (valore || "").trim();
+    }
 
-      // Aggiorna anteprime Manche 3
-      document.querySelectorAll(".m3-img-preview-label").forEach(label => {
-        const inputNome = label.closest(".card-riga").querySelector(".m3-nome-materia");
-        const slug = generaSlug(inputNome ? inputNome.value : "materia");
-        label.textContent = "assets/images/" + destinatario + "/m3_" + slug + ".jpg";
-      });
+    // Aspetta che l'utente finisca di incollare/digitare prima di scaricare l'anteprima
+    function programmaAnteprimaImmagine(input) {
+      clearTimeout(input._timerAnteprima);
+      input._timerAnteprima = setTimeout(() => aggiornaAnteprimaImmagine(input), 350);
+    }
+
+    function aggiornaAnteprimaImmagine(input) {
+      const box = input.closest(".img-url-wrap").querySelector(".img-url-preview");
+      const url = normalizzaUrlImmagine(input.value);
+
+      box.className = "img-url-preview";
+      box.innerHTML = "";
+
+      if (!url) {
+        box.textContent = "Anteprima";
+        return;
+      }
+      if (!/^(https:\/\/|assets\/)\S+$/i.test(url)) {
+        box.classList.add("errore");
+        box.textContent = "Serve un link https://";
+        return;
+      }
+
+      const img = document.createElement("img");
+      img.alt = "";
+      img.referrerPolicy = "no-referrer";
+      img.onload = () => {
+        if (box.firstChild === img) box.classList.add("ok");
+      };
+      img.onerror = () => {
+        if (box.firstChild !== img) return; // anteprima ormai superata da un nuovo link
+        box.innerHTML = "";
+        box.classList.add("errore");
+        box.textContent = "Non si carica";
+      };
+      img.src = url;
+      box.appendChild(img);
     }
 
     /* ====================================================
@@ -787,7 +891,7 @@
           "<div class=\"grid-2\">" +
           "<div class=\"input-group\">" +
           "<label>Nome Soggetto</label>" +
-          "<input type=\"text\" class=\"input-control m2-nome-soggetto\" placeholder=\"Es. Bob Dylan\" oninput=\"aggiornaAnteprimePercorsi()\" required />" +
+          "<input type=\"text\" class=\"input-control m2-nome-soggetto\" placeholder=\"Es. Bob Dylan\" required />" +
           "</div>" +
           "<div class=\"input-group\" style=\"justify-content: center;\">" +
           "<label class=\"btn-checkbox\">" +
@@ -802,8 +906,12 @@
           "<textarea class=\"input-control m2-bio-soggetto\" rows=\"2\" placeholder=\"Inserisci una breve biografia o descrizione...\" required></textarea>" +
           "</div>" +
           "<div class=\"input-group\">" +
-          "<label>Percorso immagine autogenerato</label>" +
-          "<span class=\"riferimento-immagine m2-img-preview-label\">assets/images/noemi/m2_soggetto.jpg</span>" +
+          "<label>URL immagine (link assoluto)</label>" +
+          "<div class=\"img-url-wrap\">" +
+          "<input type=\"text\" class=\"input-control m2-img-url\" placeholder=\"https://esempio.com/foto.jpg\" pattern=\"(https://|assets/)\\S+\" title=\"Inserisci un link assoluto che inizia con https:// (o un percorso assets/... delle sessioni esistenti)\" oninput=\"programmaAnteprimaImmagine(this)\" />" +
+          "<div class=\"img-url-preview\">Anteprima</div>" +
+          "</div>" +
+          "<span class=\"helper-text\">Link diretto all'immagine: sul browser tasto destro sull'immagine e \"Copia indirizzo immagine\". Facoltativo.</span>" +
           "</div>";
         container.appendChild(card);
       }
@@ -828,7 +936,7 @@
             "<div class=\"grid-4\">" +
             "<div class=\"input-group\" style=\"grid-column: span 2;\">" +
             "<label>Nome Materia / Argomento</label>" +
-            "<input type=\"text\" class=\"input-control m3-nome-materia\" placeholder=\"Es. Geografia\" oninput=\"aggiornaAnteprimePercorsi()\" required />" +
+            "<input type=\"text\" class=\"input-control m3-nome-materia\" placeholder=\"Es. Geografia\" required />" +
             "</div>" +
             "<div class=\"input-group\">" +
             "<label>Punteggio (Punti)</label>" +
@@ -875,8 +983,12 @@
             "</select>" +
             "</div>" +
             "<div class=\"input-group\">" +
-            "<label>Percorso immagine di sfondo autogenerato</label>" +
-            "<span class=\"riferimento-immagine m3-img-preview-label\">assets/images/noemi/m3_materia.jpg</span>" +
+            "<label>URL immagine di sfondo (link assoluto)</label>" +
+            "<div class=\"img-url-wrap\">" +
+            "<input type=\"text\" class=\"input-control m3-img-url\" placeholder=\"https://esempio.com/materia.jpg\" pattern=\"(https://|assets/)\\S+\" title=\"Inserisci un link assoluto che inizia con https:// (o un percorso assets/... delle sessioni esistenti)\" oninput=\"programmaAnteprimaImmagine(this)\" />" +
+            "<div class=\"img-url-preview\">Anteprima</div>" +
+            "</div>" +
+            "<span class=\"helper-text\">Link diretto all'immagine: tasto destro e \"Copia indirizzo immagine\". Facoltativo.</span>" +
             "</div>" +
             "</div>";
           container.appendChild(card);
@@ -949,6 +1061,8 @@
        ==================================================== */
     function prepopolaEsempio() {
       // Esempio basico per test veloci
+      quizBase = null;
+      mostraEsitoCaricamento("");
       document.getElementById("destinatario-nome").value = "test";
 
       // M1
@@ -1002,14 +1116,21 @@
       document.getElementById("esito-msg-vittoria").value = "Hai dimostrato di essere una campionessa!";
       document.getElementById("esito-titolo-sconfitta").value = "C'eri quasi…!";
       document.getElementById("esito-msg-sconfitta").value = "Non è andata, ma ci vuole coraggio anche solo ad arrivare fin qui!";
-
-      aggiornaAntepremePercorsi();
     }
 
     /* ====================================================
        GENERAZIONE JSON E ZIP
        ==================================================== */
+    // JSON originali del quiz caricato dal menù: servono a non perdere i campi
+    // che l'editor non mostra (titoli, durate, punti per risposta, ecc.)
+    let quizBase = null;
+
+    function baseDi(nome) {
+      return (quizBase && quizBase[nome]) || {};
+    }
+
     function generaJsonManche1() {
+      const base = baseDi("manche1");
       const anni = Array.from(document.querySelectorAll(".m1-anno-input")).map(input => parseInt(input.value) || 0);
       const domande = Array.from(document.querySelectorAll("#m1-domande-container .card-riga")).map(card => {
         const testo = card.querySelector(".m1-domanda-testo").value;
@@ -1022,15 +1143,16 @@
       });
 
       return {
-        titolo: "Correva l'Anno",
-        descrizione: "Quattro anni, dieci domande. Scegli l'anno giusto!",
+        ...base,
+        titolo: base.titolo || "Correva l'Anno",
+        descrizione: base.descrizione || "Quattro anni, dieci domande. Scegli l'anno giusto!",
         anni: anni,
         domande: domande
       };
     }
 
     function generaJsonManche2() {
-      const destinatario = ottieniNomeDestinatario();
+      const base = baseDi("manche2");
       const titolo = document.getElementById("m2-titolo").value;
       const descrizione = document.getElementById("m2-descrizione").value;
       const regola = document.getElementById("m2-regola").value;
@@ -1039,16 +1161,17 @@
         const nome = card.querySelector(".m2-nome-soggetto").value;
         const haVintoNobel = card.querySelector(".m2-check-nobel").checked;
         const bio = card.querySelector(".m2-bio-soggetto").value;
-        const slug = generaSlug(nome);
+        const immagine = normalizzaUrlImmagine(card.querySelector(".m2-img-url").value);
         return {
           nome: nome,
           ha_vinto_nobel: haVintoNobel,
-          immagine: "assets/images/" + destinatario + "/m2_" + slug + ".jpg",
+          immagine: immagine,
           bio: bio
         };
       });
 
       return {
+        ...base,
         titolo: titolo,
         descrizione: descrizione,
         regola: regola,
@@ -1057,7 +1180,8 @@
     }
 
     function generaJsonManche3() {
-      const destinatario = ottieniNomeDestinatario();
+      const base = baseDi("manche3");
+      const roundsBase = base.rounds || [];
 
       const esportaRound = (containerId) => {
         return Array.from(document.querySelectorAll("#" + containerId + " .card-riga")).map(card => {
@@ -1065,41 +1189,48 @@
           const punti = parseInt(card.querySelector(".m3-punti").value) || 0;
           const icona = card.querySelector(".m3-icona").value;
           const domanda = card.querySelector(".m3-domanda").value;
-          const risposte = [
+          const testi = [
             card.querySelector(".m3-opzione-a").value,
             card.querySelector(".m3-opzione-b").value,
             card.querySelector(".m3-opzione-c").value,
             card.querySelector(".m3-opzione-d").value
           ];
           const rispostaCorretta = card.querySelector(".m3-risposta-corretta").value;
-          const slug = generaSlug(nome);
+          const immagine = normalizzaUrlImmagine(card.querySelector(".m3-img-url").value);
+
+          // Il gioco legge le risposte come oggetti {testo, corretta}, con la lettera davanti al testo
+          const risposte = testi.map((testo, i) => ({
+            testo: "ABCD"[i] + ". " + testo,
+            corretta: "ABCD"[i] === rispostaCorretta
+          }));
 
           return {
             nome: nome,
-            punti: punti,
             icona: icona,
-            immagine: "assets/images/" + destinatario + "/m3_" + slug + ".jpg",
+            punti: punti,
+            immagine: immagine,
             domanda: domanda,
-            risposte: risposte,
-            risposta_corretta: rispostaCorretta
+            risposte: risposte
           };
         });
       };
 
-      const r1 = esportaRound("m3-r1-container");
-      const r2 = esportaRound("m3-r2-container");
+      const rounds = ["m3-r1-container", "m3-r2-container"].map((containerId, i) => ({
+        ...(roundsBase[i] || {}),
+        titolo: (roundsBase[i] && roundsBase[i].titolo) || "Quante ne Sai? " + (i + 1),
+        materie: esportaRound(containerId)
+      }));
 
       return {
-        titolo: "Quante ne Sai?",
-        descrizione: "Due round, dodici domande. Accumula più punti possibile!",
-        rounds: [
-          { titolo: "Round 1", materie: r1 },
-          { titolo: "Round 2", materie: r2 }
-        ]
+        ...base,
+        titolo: base.titolo || "Quante ne Sai?",
+        descrizione: base.descrizione || "Scegli una materia, supera due round di domande e accumula punti!",
+        rounds: rounds
       };
     }
 
     function generaJsonManche4() {
+      const base = baseDi("manche4");
       const domande = Array.from(document.querySelectorAll("#m4-domande-container .card-riga")).map(card => {
         const testo = card.querySelector(".m4-domanda-testo").value;
         const opzioneA = card.querySelector(".m4-opzione-a").value;
@@ -1108,74 +1239,74 @@
 
         return {
           testo: testo,
-          risposte: [opzioneA, opzioneB],
-          risposta_corretta: corretta === "A" ? opzioneA : opzioneB
+          risposte: [
+            { testo: opzioneA, corretta: corretta === "A" },
+            { testo: opzioneB, corretta: corretta === "B" }
+          ]
         };
       });
 
       return {
-        titolo: "Domande a Raffica",
-        descrizione: "Hai 180 secondi per rispondere a 50 domande. Ogni risposta corretta vale 2.000 punti!",
+        ...base,
+        titolo: base.titolo || "Domande a Raffica",
+        descrizione: base.descrizione || "180 secondi, 50 domande, due opzioni. Guadagni 2.000 punti per ogni risposta corretta.",
+        durata_secondi: base.durata_secondi || 180,
+        punti_per_risposta: base.punti_per_risposta || 2000,
         domande: domande
       };
     }
 
     function generaJsonManche5() {
+      const base = baseDi("manche5");
       const domande = Array.from(document.querySelectorAll("#m5-domande-container .card-riga")).map(card => {
         const testo = card.querySelector(".m5-domanda-testo").value;
         const corretta = card.querySelector(".m5-corretta").value;
 
         return {
           testo: testo,
-          risposta_corretta: corretta
+          risposte: [
+            { testo: "VERO", corretta: corretta === "Vero" },
+            { testo: "FALSO", corretta: corretta === "Falso" }
+          ]
         };
       });
 
       return {
-        titolo: "Vero o Falso?",
-        descrizione: "90 secondi per rispondere a 25 domande Vero o Falso. Ogni risposta corretta vale 2.000 punti!",
+        ...base,
+        titolo: base.titolo || "Vero o Falso?",
+        descrizione: base.descrizione || "90 secondi, 25 domande, VERO o FALSO. Guadagni 2.000 punti per ogni risposta corretta. Niente suoni, mantieni la concentrazione!",
+        durata_secondi: base.durata_secondi || 90,
+        punti_per_risposta: base.punti_per_risposta || 2000,
         domande: domande
       };
     }
 
     function generaJsonFinale() {
-      const sx = [];
-      const dx = [];
-      const scelteCorrette = [];
+      const base = baseDi("finale");
+      const coppie = [];
 
       for (let i = 1; i <= 5; i++) {
         const sxVal = document.getElementById("m6-coppia" + i + "-sx").value;
         const dxVal = document.getElementById("m6-coppia" + i + "-dx").value;
-
-        sx.push(sxVal);
-        dx.push(dxVal);
-
         const scelta = document.querySelector("input[name='m6-coppia" + i + "-corretta']:checked").value;
-        if (scelta === "sx") {
-          scelteCorrette.push(sxVal);
-        } else {
-          scelteCorrette.push(dxVal);
-        }
+
+        coppie.push({
+          parola_a: sxVal,
+          parola_b: dxVal,
+          corretta: scelta === "sx" ? sxVal : dxVal
+        });
       }
 
-      const soluzione = document.getElementById("m6-parola-corretta").value.trim().toUpperCase();
-
-      const titoloVittoria = document.getElementById("esito-titolo-vittoria").value;
-      const messaggioVittoria = document.getElementById("esito-msg-vittoria").value;
-      const titoloSconfitta = document.getElementById("esito-titolo-sconfitta").value;
-      const messaggioSconfitta = document.getElementById("esito-msg-sconfitta").value;
-
       return {
-        titolo: "Ghigliottina",
-        descrizione: "Il momento della verità. Scegli gli indizi giusti e indovina la parola che li lega!",
-        paroleSx: sx,
-        paroleDx: dx,
-        scelteCorrette: scelteCorrette,
-        soluzione: soluzione,
-        titoloVittoria: titoloVittoria,
-        messaggioVittoria: messaggioVittoria,
-        titoloSconfitta: titoloSconfitta,
-        messaggioSconfitta: messaggioSconfitta
+        ...base,
+        titolo: base.titolo || "La Ghigliottina",
+        soluzione: document.getElementById("m6-parola-corretta").value.trim().toUpperCase(),
+        coppie: coppie,
+        indizi_note: base.indizi_note || "",
+        titoloVittoria: document.getElementById("esito-titolo-vittoria").value,
+        messaggioVittoria: document.getElementById("esito-msg-vittoria").value,
+        titoloSconfitta: document.getElementById("esito-titolo-sconfitta").value,
+        messaggioSconfitta: document.getElementById("esito-msg-sconfitta").value
       };
     }
 
@@ -1216,6 +1347,263 @@
     }
 
     /* ====================================================
+       CARICA UN QUIZ ESISTENTE DALLA CARTELLA /data
+       Stessa logica del gioco: online legge i JSON con fetch(); aperto
+       con doppio clic (file://) il browser lo blocca e si usa
+       data/local-bundle.js (node scripts/build-local-data.js).
+       ==================================================== */
+    const APERTO_DA_FILE = window.location.protocol === "file:";
+    const FILE_MANCHE = ["manche1", "manche2", "manche3", "manche4", "manche5", "finale"];
+    let bundleLocalePromise = null;
+
+    function caricaBundleLocale() {
+      if (window.ILQUIZ_LOCAL_DATA) return Promise.resolve(window.ILQUIZ_LOCAL_DATA);
+      if (!bundleLocalePromise) {
+        bundleLocalePromise = new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "data/local-bundle.js";
+          script.onload = () => window.ILQUIZ_LOCAL_DATA
+            ? resolve(window.ILQUIZ_LOCAL_DATA)
+            : reject(new Error("data/local-bundle.js non contiene dati"));
+          script.onerror = () => reject(new Error("impossibile caricare data/local-bundle.js"));
+          document.head.appendChild(script);
+        });
+      }
+      return bundleLocalePromise;
+    }
+
+    /** Legge "data/index.json" oppure "data/<sessione>/<manche>.json" */
+    async function leggiDati(percorso) {
+      if (!APERTO_DA_FILE) {
+        const res = await fetch(percorso);
+        if (!res.ok) throw new Error("file non trovato (" + res.status + ")");
+        return res.json();
+      }
+      const bundle = await caricaBundleLocale();
+      const match = percorso.match(/^data\/(?:([^/]+)\/)?([^/]+)\.json$/);
+      if (!match) throw new Error("percorso dati non valido");
+      const [, sessione, nomeFile] = match;
+      const valore = sessione
+        ? bundle.sessions && bundle.sessions[sessione] && bundle.sessions[sessione][nomeFile]
+        : (nomeFile === "index" ? bundle.index : undefined);
+      if (valore === undefined) throw new Error("non presente nel bundle (rigenera data/local-bundle.js)");
+      return valore;
+    }
+
+    function mostraEsitoCaricamento(testo, tipo) {
+      const el = document.getElementById("carica-esito");
+      el.textContent = testo || "";
+      el.className = "helper-text carica-esito" + (tipo ? " " + tipo : "");
+    }
+
+    async function caricaElencoQuiz() {
+      const select = document.getElementById("carica-select");
+      const btn = document.getElementById("carica-btn");
+      try {
+        const index = await leggiDati("data/index.json");
+        select.innerHTML = "";
+        const vuota = document.createElement("option");
+        vuota.value = "";
+        vuota.textContent = "— Scegli un quiz —";
+        select.appendChild(vuota);
+        index.forEach(voce => {
+          const option = document.createElement("option");
+          option.value = voce.id;
+          option.textContent = voce.nome || voce.id;
+          select.appendChild(option);
+        });
+        select.disabled = false;
+        btn.disabled = false;
+      } catch (err) {
+        select.innerHTML = "<option value=\"\">Elenco non disponibile</option>";
+        mostraEsitoCaricamento(
+          "Impossibile leggere data/index.json: " + err.message +
+          (APERTO_DA_FILE ? ". Aperto con doppio clic serve data/local-bundle.js." : ""),
+          "errore"
+        );
+      }
+    }
+
+    /** Controlla che il quiz entri nei campi fissi dell'editor, per non perdere domande in silenzio */
+    function verificaCapienza(q) {
+      const problemi = [];
+      const n = a => (Array.isArray(a) ? a.length : 0);
+      const tetto = (etichetta, quanti, max) => {
+        if (quanti > max) problemi.push(etichetta + ": " + quanti + " (l'editor ne gestisce " + max + ")");
+      };
+      if (n(q.manche1.anni) !== 4) problemi.push("M1: servono esattamente 4 anni");
+      tetto("M1 domande", n(q.manche1.domande), 10);
+      tetto("M2 personaggi", n(q.manche2.personaggi), 11);
+      tetto("M3 round", n(q.manche3.rounds), 2);
+      (q.manche3.rounds || []).forEach((r, i) => tetto("M3 round " + (i + 1) + " materie", n(r.materie), 6));
+      tetto("M4 domande", n(q.manche4.domande), 50);
+      tetto("M5 domande", n(q.manche5.domande), 25);
+      tetto("Finale coppie", n(q.finale.coppie), 5);
+      return problemi;
+    }
+
+    /** Riempie tutti i form con il quiz letto da /data. Restituisce l'elenco degli avvisi. */
+    function popolaDaQuiz(id, q) {
+      const avvisi = [];
+      const imposta = (selettore, valore, radice) => {
+        (radice || document).querySelector(selettore).value = valore === undefined || valore === null ? "" : valore;
+      };
+
+      // Riparte da form vuoti, così gli spazi non coperti dal quiz non conservano dati vecchi
+      generaFormM1();
+      generaFormM2();
+      generaFormM3();
+      generaFormM4();
+      generaFormM5();
+      document.getElementById("destinatario-nome").value = id;
+
+      // M1
+      document.querySelectorAll(".m1-anno-input").forEach((input, i) => { input.value = q.manche1.anni[i]; });
+      aggiornaSelectAnniM1();
+      document.querySelectorAll("#m1-domande-container .card-riga").forEach((card, i) => {
+        const d = (q.manche1.domande || [])[i];
+        if (!d) return;
+        imposta(".m1-domanda-testo", d.testo, card);
+        const anno = String(d.risposta_corretta_tra_anni !== undefined ? d.risposta_corretta_tra_anni : d.risposta);
+        const select = card.querySelector(".m1-select-risposta");
+        select.value = anno;
+        if (select.value !== anno) avvisi.push("M1 domanda " + (i + 1) + ": l'anno corretto " + anno + " non è tra i quattro anni");
+      });
+
+      // M2
+      imposta("#m2-titolo", q.manche2.titolo);
+      imposta("#m2-descrizione", q.manche2.descrizione);
+      imposta("#m2-regola", q.manche2.regola);
+      document.querySelectorAll("#m2-personaggi-container .card-riga").forEach((card, i) => {
+        const p = (q.manche2.personaggi || [])[i];
+        if (!p) return;
+        imposta(".m2-nome-soggetto", p.nome, card);
+        card.querySelector(".m2-check-nobel").checked = Boolean(p.ha_vinto_nobel);
+        imposta(".m2-bio-soggetto", p.bio, card);
+        const url = card.querySelector(".m2-img-url");
+        url.value = p.immagine || "";
+        aggiornaAnteprimaImmagine(url);
+      });
+
+      // M3
+      ["m3-r1-container", "m3-r2-container"].forEach((containerId, r) => {
+        const materie = ((q.manche3.rounds || [])[r] || {}).materie || [];
+        document.querySelectorAll("#" + containerId + " .card-riga").forEach((card, i) => {
+          const m = materie[i];
+          if (!m) return;
+          imposta(".m3-nome-materia", m.nome, card);
+          imposta(".m3-punti", m.punti, card);
+          imposta(".m3-icona", m.icona, card);
+          aggiornaAnteprimaIcona(card.querySelector(".m3-icona"));
+          imposta(".m3-domanda", m.domanda, card);
+
+          const risposte = m.risposte || [];
+          let corretta = "A";
+          ["a", "b", "c", "d"].forEach((lettera, k) => {
+            const risposta = risposte[k];
+            const testo = risposta ? String(risposta.testo === undefined ? "" : risposta.testo) : "";
+            // la lettera davanti ("A. ") è aggiunta di nuovo in esportazione
+            imposta(".m3-opzione-" + lettera, testo.replace(new RegExp("^" + "ABCD"[k] + "\\.\\s*"), ""), card);
+            if (risposta && risposta.corretta) corretta = "ABCD"[k];
+          });
+          card.querySelector(".m3-risposta-corretta").value = corretta;
+          if (risposte.length !== 4 || risposte.filter(x => x.corretta).length !== 1) {
+            avvisi.push("M3 round " + (r + 1) + " materia " + (i + 1) + ": servono 4 risposte con una sola corretta");
+          }
+
+          const url = card.querySelector(".m3-img-url");
+          url.value = m.immagine || "";
+          aggiornaAnteprimaImmagine(url);
+        });
+      });
+
+      // M4
+      document.querySelectorAll("#m4-domande-container .card-riga").forEach((card, i) => {
+        const d = (q.manche4.domande || [])[i];
+        if (!d) return;
+        const risposte = d.risposte || [];
+        imposta(".m4-domanda-testo", d.testo, card);
+        imposta(".m4-opzione-a", risposte[0] && risposte[0].testo, card);
+        imposta(".m4-opzione-b", risposte[1] && risposte[1].testo, card);
+        card.querySelector(".m4-corretta").value = risposte[1] && risposte[1].corretta ? "B" : "A";
+        if (risposte.length !== 2 || risposte.filter(x => x.corretta).length !== 1) {
+          avvisi.push("M4 domanda " + (i + 1) + ": servono 2 risposte con una sola corretta");
+        }
+      });
+
+      // M5
+      document.querySelectorAll("#m5-domande-container .card-riga").forEach((card, i) => {
+        const d = (q.manche5.domande || [])[i];
+        if (!d) return;
+        const risposte = d.risposte || [];
+        const giusta = risposte.find(x => x.corretta);
+        imposta(".m5-domanda-testo", d.testo, card);
+        card.querySelector(".m5-corretta").value = giusta && /^falso$/i.test(giusta.testo) ? "Falso" : "Vero";
+        if (!giusta) avvisi.push("M5 domanda " + (i + 1) + ": nessuna risposta corretta indicata");
+      });
+
+      // Finale
+      (q.finale.coppie || []).forEach((c, i) => {
+        const n = i + 1;
+        imposta("#m6-coppia" + n + "-sx", c.parola_a);
+        imposta("#m6-coppia" + n + "-dx", c.parola_b);
+        const lato = c.corretta === c.parola_b && c.corretta !== c.parola_a ? "dx" : "sx";
+        document.querySelector("input[name='m6-coppia" + n + "-corretta'][value='" + lato + "']").checked = true;
+        if (c.corretta !== c.parola_a && c.corretta !== c.parola_b) {
+          avvisi.push("Finale coppia " + n + ": la parola corretta non coincide con nessuna delle due");
+        }
+      });
+      imposta("#m6-parola-corretta", q.finale.soluzione);
+      imposta("#esito-titolo-vittoria", q.finale.titoloVittoria);
+      imposta("#esito-msg-vittoria", q.finale.messaggioVittoria);
+      imposta("#esito-titolo-sconfitta", q.finale.titoloSconfitta);
+      imposta("#esito-msg-sconfitta", q.finale.messaggioSconfitta);
+
+      return avvisi;
+    }
+
+    async function caricaQuizSelezionato() {
+      const select = document.getElementById("carica-select");
+      const btn = document.getElementById("carica-btn");
+      const id = select.value;
+      if (!id) {
+        mostraEsitoCaricamento("Scegli prima un quiz dal menù.", "errore");
+        return;
+      }
+
+      btn.disabled = true;
+      mostraEsitoCaricamento("Caricamento di «" + id + "»…");
+      try {
+        const quiz = {};
+        for (const nome of FILE_MANCHE) {
+          try {
+            quiz[nome] = await leggiDati("data/" + id + "/" + nome + ".json");
+          } catch (err) {
+            throw new Error("data/" + id + "/" + nome + ".json: " + err.message);
+          }
+        }
+
+        const problemi = verificaCapienza(quiz);
+        if (problemi.length) {
+          mostraEsitoCaricamento("Il quiz «" + id + "» non entra nell'editor: " + problemi.join("; ") + ". Il form non è stato modificato.", "errore");
+          return;
+        }
+
+        const avvisi = popolaDaQuiz(id, quiz);
+        quizBase = quiz;
+        mostraEsitoCaricamento(
+          "Quiz «" + id + "» caricato nel form. Modifica e scarica lo zip: estraendolo in data/" + id + "/ sostituisce i file." +
+          (avvisi.length ? " Attenzione: " + avvisi.join("; ") + "." : ""),
+          avvisi.length ? "errore" : "ok"
+        );
+      } catch (err) {
+        mostraEsitoCaricamento("Impossibile caricare «" + id + "» — " + err.message, "errore");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* ====================================================
        INIZIALIZZAZIONE ALL'AVVIO
        ==================================================== */
     window.addEventListener("DOMContentLoaded", () => {
@@ -1224,7 +1612,7 @@
       generaFormM3();
       generaFormM4();
       generaFormM5();
-      aggiornaAnteprimePercorsi();
+      caricaElencoQuiz();
     });
   </script>
 

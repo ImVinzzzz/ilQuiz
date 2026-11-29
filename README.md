@@ -44,13 +44,19 @@ il-quiz/
 ├── index.html              ← Struttura HTML (SPA, tutti gli schermi)
 ├── style.css               ← Stili, palette, animazioni
 ├── script.js               ← Logica di gioco completa
-├── data/                   ← Dati JSON separati per manche
-│   ├── manche1.json        ← Domande Correva l'Anno
-│   ├── manche2.json        ← Personaggi Scossa!
-│   ├── manche3.json        ← Due round di materie Quante ne Sai?
-│   ├── manche4.json        ← 50 domande Domande a Raffica
-│   ├── manche5.json        ← 25 domande Vero o Falso?
-│   └── finale.json         ← Dati della Ghigliottina
+├── editor.html             ← Editor di partita (esporta i JSON in uno zip; immagini M2/M3 via URL)
+├── scripts/
+│   └── build-local-data.js ← Rigenera data/local-bundle.js dai JSON
+├── data/                   ← Dati JSON, una cartella per sessione
+│   ├── index.json          ← Elenco delle sessioni (id + nome)
+│   ├── local-bundle.js     ← Copia JS di tutti i JSON (solo per apertura da file://)
+│   └── <sessione>/         ← es. noemi/, mario/
+│       ├── manche1.json    ← Domande Correva l'Anno
+│       ├── manche2.json    ← Personaggi Scossa!
+│       ├── manche3.json    ← Due round di materie Quante ne Sai?
+│       ├── manche4.json    ← 50 domande Domande a Raffica
+│       ├── manche5.json    ← 25 domande Vero o Falso?
+│       └── finale.json     ← Dati della Ghigliottina
 │
 ├── assets/
 │   ├── sounds/
@@ -61,55 +67,36 @@ il-quiz/
 │   │   ├── gong.mp3        ← Gong fine timer (M4)
 │   │   └── winner.mp3      ← Fanfara vittoria finale
 │   │
-│   └── images/
-│       ├── marquez.jpg       ← Foto Gabriel García Márquez (M2)
-│       ├── morrison.jpg      ← Foto Toni Morrison (M2)
-│       ├── eco.jpg           ← Foto Umberto Eco (M2) ← IL PERSONAGGIO DA NON DIRE
-│       ├── neruda.jpg        ← Foto Pablo Neruda (M2)
-│       ├── lessing.jpg       ← Foto Doris Lessing (M2)
-│       ├── pamuk.jpg         ← Foto Orhan Pamuk (M2)
-│       ├── jelinek.jpg       ← Foto Elfriede Jelinek (M2)
-│       ├── muller.jpg        ← Foto Herta Müller (M2)
-│       ├── soyinka.jpg       ← Foto Wole Soyinka (M2)
-│       ├── storia.jpg        ← Immagine materia Storia (M3 round 1)
-│       ├── scienza.jpg       ← Immagine materia Scienza (M3 round 1)
-│       ├── arte.jpg          ← Immagine materia Arte (M3 round 1)
-│       ├── letteratura.jpg   ← Immagine materia Letteratura (M3 round 1)
-│       ├── musica.jpg        ← Immagine materia Musica (M3)
-│       ├── geografia.jpg     ← Immagine materia Geografia (M3)
-│       ├── criminologia.jpg  ← Immagine materia Criminologia (M3 round 2)
-│       ├── mitologia.jpg     ← Immagine materia Mitologia (M3 round 2)
-│       ├── cucina.jpg        ← Immagine materia Cucina (M3 round 2)
-│       ├── animali.jpg       ← Immagine materia Animali (M3 round 2)
-│       ├── cinema.jpg        ← Immagine materia Cinema (M3 round 2)
-│       └── italiano.jpg      ← Immagine materia Italiano (M3 round 2)
+│   └── images/             ← OPZIONALE: solo per sessioni storiche con immagini locali
+│       └── <sessione>/     ← es. noemi/eco.jpg, noemi/storia.jpg …
+│                              (le nuove partite usano URL assoluti, vedi sotto)
 │
 └── README.md
 ```
 
-<!-- ---
+---
 
 ## 🚀 Come eseguire il gioco
 
-Il gioco **non può essere aperto direttamente** come file HTML doppio-clic (il browser blocca il `fetch` dei file JSON in `data/` da file locali).
+### Online (GitHub / Vercel)
+Nessuna configurazione: i dati vengono letti direttamente dai file JSON in `data/`.
 
-### Opzione A — Live Server (VS Code)
-1. Apri la cartella `il-quiz/` in VS Code
-2. Installa l'estensione **Live Server**
-3. Tasto destro su `index.html` → *Open with Live Server*
+### In locale — doppio clic su `index.html`
+Funziona senza server. Aperto da `file://`, il browser blocca il `fetch` dei JSON: in quel caso il gioco legge gli stessi dati da `data/local-bundle.js`, caricato come normale `<script>`.
 
-### Opzione B — Python (qualsiasi sistema)
+⚠️ **Dopo ogni modifica ai file in `data/`** (ad esempio dopo aver importato lo zip dell'editor) rigenera il bundle:
 ```bash
-cd il-quiz
-python -m http.server 8000
-# poi apri http://localhost:8000
+node scripts/build-local-data.js
 ```
+Se il bundle non è aggiornato, in locale vedrai le domande vecchie (online no).
 
-### Opzione C — Node.js
+### In locale — con un server (alternativa)
 ```bash
-cd il-quiz
+python -m http.server 8000   # poi apri http://localhost:8000
+# oppure
 npx serve .
-``` -->
+```
+Con un server il bundle non viene usato.
 
 ---
 
@@ -128,6 +115,41 @@ npx serve .
 
 ---
 
+## 🛠️ Editor di partita (`editor.html`)
+
+L'editor genera un pacchetto di domande per una nuova persona o un nuovo tema, oppure permette di **modificare un quiz già esistente**. Si apre con doppio clic (o dal sito online), si compila e si scarica uno **zip** con i sei JSON (`manche1.json` … `manche5.json`, `finale.json`), nello stesso formato letto dal gioco.
+
+Per usarlo nel gioco:
+1. Estrai lo zip in `data/<nome-destinatario>/` (il nome è la parola inserita nel campo *Nome Destinatario*, tutto minuscolo).
+2. Aggiungi la sessione a `data/index.json`, ad esempio `{ "id": "anna", "nome": "Anna" }`.
+3. Rigenera il bundle locale: `node scripts/build-local-data.js`.
+
+### 📂 Modificare un quiz esistente
+In fondo alla pagina, il menù **Modifica un quiz esistente (cartella /data)** elenca le sessioni presenti in `data/index.json`. Scegline una e premi **Carica nel form**: tutte le manche, la finale e le schermate di vittoria/sconfitta vengono caricate nei campi e il *Nome Destinatario* diventa l'id della sessione.
+
+- Modifica quello che serve e scarica lo zip: estraendolo in `data/<sessione>/` **sostituisce** i file esistenti (poi `node scripts/build-local-data.js`).
+- I campi che l'editor non mostra (titoli e descrizioni delle manche, `durata_secondi`, `punti_per_risposta`, `indizi_note`) vengono **conservati**.
+- Se cambi il *Nome Destinatario* prima di scaricare, ottieni una **copia** del quiz da aggiungere a `data/index.json` come nuova sessione.
+- Il caricamento **sostituisce** quello che c'è nel form: scarica lo zip prima di caricare un altro quiz.
+- Se un file della sessione non è un JSON valido (ad esempio una virgoletta non escapata dentro un testo), l'editor mostra il nome del file e l'errore e **non modifica il form**.
+- L'editor gestisce le quantità standard (10 domande M1, 11 personaggi M2, 2 round da 6 materie M3, 50 domande M4, 25 domande M5, 5 coppie): un quiz con più elementi viene rifiutato con un messaggio, per non perdere domande in silenzio.
+- Aperto con doppio clic (`file://`) l'elenco e i quiz si leggono da `data/local-bundle.js`: se il bundle non è aggiornato vedrai i dati vecchi.
+
+### 🖼️ Immagini delle manche 2 e 3 (URL assoluti)
+Le immagini di **M2 (Scossa!)** e **M3 (Quante ne Sai?)** non sono più file del progetto: nell'editor si incolla il **link assoluto** dell'immagine. In questo modo le foto restano sul sito che le ospita e **non occupano spazio sul deploy (es. Vercel)**.
+
+- Nel campo **URL immagine** di ogni soggetto (M2) e di ogni materia (M3) incolla il link diretto al file. Dal browser: tasto destro sull'immagine → *Copia indirizzo immagine*.
+- Il link deve essere **assoluto e iniziare con `https://`** (i quiz esistenti caricati dal menù possono avere un percorso locale `assets/...`, che l'editor accetta e conserva) e puntare **direttamente al file** (`.jpg`, `.png`, `.webp`…), non alla pagina che lo contiene.
+- Accanto al campo compare un'**anteprima**: bordo verde se l'immagine si carica, rosso se il link non è valido o non è raggiungibile.
+- Il campo è **facoltativo**: se resta vuoto, o se l'immagine non si carica durante la partita, il gioco semplicemente non mostra l'immagine e continua normalmente.
+- Nel JSON esportato il valore finisce in `immagine`, ad esempio `"immagine": "https://upload.wikimedia.org/.../Eco.jpg"`.
+
+**Compatibilità:** il gioco accetta ancora anche i percorsi relativi (`assets/images/...`), quindi le sessioni esistenti con immagini locali (es. `noemi`) continuano a funzionare senza modifiche.
+
+⚠️ Il link funziona finché l'immagine resta online sul sito d'origine. Per partite da conservare preferisci host stabili (ad es. Wikimedia Commons) ed evita link con scadenza (alcuni CDN e social generano URL temporanei). Il gioco chiede le immagini senza inviare il referrer, per ridurre i blocchi dei siti che vietano l'uso diretto (hotlink).
+
+---
+
 ## ✏️ Personalizzazione
 
 ### Cambiare le domande (M1)
@@ -139,11 +161,12 @@ Nel file `data/manche1.json`, array `domande`, ogni oggetto ha:
 Nel file `data/manche2.json`, array `personaggi`:
 - Il personaggio con `"ha_vinto_nobel": false` è quello da non dire
 - Attualmente è **Umberto Eco** (unico senza Nobel reale)
+- `immagine` — URL assoluto `https://…` (consigliato) oppure percorso relativo `assets/images/...`; può essere vuoto
 
 ### Cambiare le materie (M3)
 Nel file `data/manche3.json`, array `rounds`:
 - Ogni round contiene un `titolo` e un array `materie`
-- Ogni materia ha `nome`, `icona`, `punti`, `immagine`, `domanda` e quattro `risposte`
+- Ogni materia ha `nome`, `icona`, `punti`, `immagine` (URL assoluto `https://…` oppure percorso relativo; può essere vuoto), `domanda` e quattro `risposte`
 - Attualmente ci sono 2 round da 6 materie ciascuno
 
 ### Cambiare le domande a raffica (M4)
@@ -184,3 +207,4 @@ Nel file `data/finale.json`:
 - **FontAwesome 6.5.1** via CDN
 - **Google Fonts** — Bebas Neue (titoli) + Nunito (corpo)
 - I suoni vengono riprodotti con `audio.play()` (silenzioso se i file mancano)
+- Le immagini di M2 e M3 possono essere URL esterni: `impostaImmagine()` in `script.js` le carica con `referrerPolicy = no-referrer` e le nasconde se mancano o danno errore
