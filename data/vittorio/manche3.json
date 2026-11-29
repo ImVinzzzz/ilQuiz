@@ -1,0 +1,316 @@
+{
+  "titolo": "Quante ne Sai?",
+  "descrizione": "Scegli l'argomento, supera due round di domande e accumula punti!",
+  "rounds": [
+    {
+      "titolo": "Quante ne Sai? 1",
+      "materie": [
+        {
+          "nome": "Agatha Christie",
+          "icona": "fa-magnifying-glass",
+          "punti": 1000,
+          "immagine": "https://chronolivre.com/wp-content/uploads/2022/02/hercule-poirot-30-ans_0.jpeg",
+          "domanda": "Qual è il nome del celebre detective belga creato da Agatha Christie?",
+          "risposte": [
+            {
+              "testo": "A. Jules Maigret",
+              "corretta": false
+            },
+            {
+              "testo": "B. Hercule Poirot",
+              "corretta": true
+            },
+            {
+              "testo": "C. Sherlock Holmes",
+              "corretta": false
+            },
+            {
+              "testo": "D. Auguste Dupin",
+              "corretta": false
+            }
+          ]
+        },
+        {
+          "nome": "Star Wars",
+          "icona": "fa-jedi",
+          "punti": 4000,
+          "immagine": "https://wallpaperaccess.com/full/5533520.png",
+          "domanda": "Come si chiama il pianeta natale di Chewbecca?",
+          "risposte": [
+            {
+              "testo": "A. Endor",
+              "corretta": false
+            },
+            {
+              "testo": "B. Mustafar",
+              "corretta": false
+            },
+            {
+              "testo": "C. Dagobah",
+              "corretta": false
+            },
+            {
+              "testo": "D. Kashyyyk",
+              "corretta": true
+            }
+          ]
+        },
+        {
+          "nome": "Lego",
+          "icona": "fa-cubes",
+          "punti": 3000,
+          "immagine": "https://humbo.s3.eu-north-1.amazonaws.com/place-photo/5fc582eb55111b8c875ddae9/Om60-0vFd7.jpeg",
+          "domanda": "In quale città danese ha sede la LEGO?",
+          "risposte": [
+            {
+              "testo": "A. Billund",
+              "corretta": true
+            },
+            {
+              "testo": "B. Odense",
+              "corretta": false
+            },
+            {
+              "testo": "C. Aarhus",
+              "corretta": false
+            },
+            {
+              "testo": "D. Aalborg",
+              "corretta": false
+            }
+          ]
+        },
+        {
+          "nome": "D&D",
+          "icona": "fa-dice-d20",
+          "punti": 3000,
+          "immagine": "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2022/05/dungeons-and-dragons-wizard.jpg",
+          "domanda": "Quale di queste NON è una scuola di magia di Dungeons & Dragons?",
+          "risposte": [
+            {
+              "testo": "A. Necromanzia",
+              "corretta": false
+            },
+            {
+              "testo": "B. Divinazione",
+              "corretta": false
+            },
+            {
+              "testo": "C. Aritmanzia",
+              "corretta": true
+            },
+            {
+              "testo": "D. Trasmutazione",
+              "corretta": false
+            }
+          ]
+        },
+        {
+          "nome": "Giochi da tavolo",
+          "icona": "fa-explosion",
+          "punti": 2000,
+          "immagine": "https://www.gedistatic.it/content/gedi/img/huffingtonpost/2023/09/11/160256461-3aa5e3e7-0748-4feb-b210-85b4e2f8ef9a.jpg",
+          "domanda": "In Risiko, quanti dadi può lanciare al massimo chi attacca?",
+          "risposte": [
+            {
+              "testo": "A. 2",
+              "corretta": false
+            },
+            {
+              "testo": "B. 3",
+              "corretta": true
+            },
+            {
+              "testo": "C. 4",
+              "corretta": false
+            },
+            {
+              "testo": "D. 5",
+              "corretta": false
+            }
+          ]
+        },
+        {
+          "nome": "Cluedo",
+          "icona": "fa-user-secret",
+          "punti": 2000,
+          "immagine": "https://assets.dicebreaker.com/clue-board-game-layout.jpg/BROK/thumbnail/480x270/format/jpg/quality/80/clue-board-game-layout.jpg",
+          "domanda": "Quale di queste NON è un'arma del Cluedo classico?",
+          "risposte": [
+            {
+              "testo": "A. Corda",
+              "corretta": false
+            },
+            {
+              "testo": "B. Chiave inglese",
+              "corretta": false
+            },
+            {
+              "testo": "C. Granata",
+              "corretta": true
+            },
+            {
+              "testo": "D. Pugnale",
+              "corretta": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titolo": "Quante ne Sai? 2",
+      "materie": [
+        {
+          "nome": "Quelli di Wirsopasho",
+          "icona": "fa-d-and-d",
+          "punti": 1000,
+          "immagine": "assets/images/vittorio/wirsopasho.jpg",
+          "domanda": "Come si chiama la "tua" compagnia di avventurieri?",
+          "risposte": [
+            {
+              "testo": "A. Compagnia dell'Anello",
+              "corretta": false
+            },
+            {
+              "testo": "B. Compagnia del Drago Blu",
+              "corretta": false
+            },
+            {
+              "testo": "C. Compagnia della Fiamma Blu",
+              "corretta": true
+            },
+            {
+              "testo": "D. Compagnia della Luna Nera",
+              "corretta": false
+            }
+          ]
+        },
+        {
+          "nome": "Agatha Christie",
+          "icona": "fa-book",
+          "punti": 4000,
+          "immagine": "https://elmon.cat/curiositat/app/uploads/sites/38/2026/05/agatha-christie.png",
+          "domanda": "Con quale pseudonimo Agatha Christie pubblicò i suoi romanzi sentimentali?",
+          "risposte": [
+            {
+              "testo": "A. Mary Ashford",
+              "corretta": false
+            },
+            {
+              "testo": "B. Mary Westmacott",
+              "corretta": true
+            },
+            {
+              "testo": "C. Elizabeth Clayton",
+              "corretta": false
+            },
+            {
+              "testo": "D. Jane Arden",
+              "corretta": false
+            }
+          ]
+        },
+        {
+          "nome": "Star Wars",
+          "icona": "fa-empire",
+          "punti": 3000,
+          "immagine": "",
+          "domanda": "Quanti anni ha Yoda quando muore ne \"Il ritorno dello Jedi\"?",
+          "risposte": [
+            {
+              "testo": "A. 700",
+              "corretta": false
+            },
+            {
+              "testo": "B. 800",
+              "corretta": false
+            },
+            {
+              "testo": "C. 900",
+              "corretta": true
+            },
+            {
+              "testo": "D. 1000",
+              "corretta": false
+            }
+          ]
+        },
+        {
+          "nome": "Giochi da tavolo",
+          "icona": "fa-dice",
+          "punti": 3000,
+          "immagine": "https://a.cdn-hotels.com/gdcs/production69/d792/8a52cd9a-4d9a-40f9-8ab5-bf42c77e790f.jpg",
+          "domanda": "In quale città tedesca si tiene ogni anno SPIEL, la più grande fiera di giochi da tavolo?",
+          "risposte": [
+            {
+              "testo": "A. Colonia",
+              "corretta": false
+            },
+            {
+              "testo": "B. Essen",
+              "corretta": true
+            },
+            {
+              "testo": "C. Monaco",
+              "corretta": false
+            },
+            {
+              "testo": "D. Norimberga",
+              "corretta": false
+            }
+          ]
+        },
+        {
+          "nome": "Lego",
+          "icona": "fa-diamond",
+          "punti": 2000,
+          "immagine": "https://wallpaperaccess.com/full/3018767.jpg",
+          "domanda": "Con quale tipo di plastica sono fatti i mattoncini LEGO?",
+          "risposte": [
+            {
+              "testo": "A. PVC",
+              "corretta": false
+            },
+            {
+              "testo": "B. Polietilene",
+              "corretta": false
+            },
+            {
+              "testo": "C. Nylon",
+              "corretta": false
+            },
+            {
+              "testo": "D. ABS",
+              "corretta": true
+            }
+          ]
+        },
+        {
+          "nome": "D&D",
+          "icona": "fa-dragon",
+          "punti": 2000,
+          "immagine": "https://cdn.mos.cms.futurecdn.net/cTCLBspgKzr6vSfSXgHH8H-1789-80.jpg",
+          "domanda": "Chi sono i due creatori di Dungeons & Dragons?",
+          "risposte": [
+            {
+              "testo": "A. Gary Gygax e Dave Arneson",
+              "corretta": true
+            },
+            {
+              "testo": "B. J.R.R. Tolkien e Gary Gygax",
+              "corretta": false
+            },
+            {
+              "testo": "C. Dave Arneson e Richard Garfield",
+              "corretta": false
+            },
+            {
+              "testo": "D. Ed Greenwood e Gary Gygax",
+              "corretta": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

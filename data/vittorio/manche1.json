@@ -1,0 +1,62 @@
+{
+  "titolo": "Correva l'Anno",
+  "descrizione": "Quattro anni, dieci domande. Scegli l'anno giusto!",
+  "anni": [
+    1934,
+    1974,
+    1999,
+    2008
+  ],
+  "domande": [
+    {
+      "testo": "Esce \"Assassinio sull'Orient Express\", uno dei romanzi più celebri con protagonista Hercule Poirot.",
+      "risposta": "1934",
+      "risposta_corretta_tra_anni": "1934"
+    },
+    {
+      "testo": "Il falegname danese Ole Kirk Christiansen conia il nome LEGO, dall'espressione \"leg godt\", che significa \"gioca bene\".",
+      "risposta": "1934",
+      "risposta_corretta_tra_anni": "1934"
+    },
+    {
+      "testo": "Gary Gygax e Dave Arneson pubblicano la prima edizione di Dungeons & Dragons.",
+      "risposta": "1974",
+      "risposta_corretta_tra_anni": "1974"
+    },
+    {
+      "testo": "Esce nelle sale il film \"Assassinio sull'Orient Express\" di Sidney Lumet, con Albert Finney nei panni di Poirot.",
+      "risposta": "1974",
+      "risposta_corretta_tra_anni": "1974"
+    },
+    {
+      "testo": "Esce \"Star Wars: Episodio I – La minaccia fantasma\", che riporta la saga al cinema dopo sedici anni di pausa.",
+      "risposta": "1999",
+      "risposta_corretta_tra_anni": "1999"
+    },
+    {
+      "testo": "LEGO lancia la sua prima linea dedicata a Star Wars, con X-wing, TIE Fighter e Millennium Falcon.",
+      "risposta": "1999",
+      "risposta_corretta_tra_anni": "1999"
+    },
+    {
+      "testo": "Wizards of the Coast, la casa editrice di Dungeons & Dragons, viene acquistata da Hasbro.",
+      "risposta": "1999",
+      "risposta_corretta_tra_anni": "1999"
+    },
+    {
+      "testo": "Esce la quarta edizione di Dungeons & Dragons.",
+      "risposta": "2008",
+      "risposta_corretta_tra_anni": "2008"
+    },
+    {
+      "testo": "Esce \"Pandemic\", il gioco da tavolo cooperativo in cui i giocatori cercano di fermare il diffondersi di un'epidemia globale.",
+      "risposta": "2008",
+      "risposta_corretta_tra_anni": "2008"
+    },
+    {
+      "testo": "Esce \"Dixit\", il gioco di carte illustrate in cui il narratore evoca una carta con una frase misteriosa.",
+      "risposta": "2008",
+      "risposta_corretta_tra_anni": "2008"
+    }
+  ]
+}

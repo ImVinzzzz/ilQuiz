@@ -1,0 +1,333 @@
+{
+  "titolo": "Vero o Falso?",
+  "descrizione": "90 secondi, 25 domande, VERO o FALSO. Guadagni 2.000 punti per ogni risposta corretta. Niente suoni, mantieni la concentrazione!",
+  "durata_secondi": 90,
+  "punti_per_risposta": 2000,
+  "domande": [
+    {
+      "testo": "Agatha Christie è considerata l'autrice di romanzi più venduta di tutti i tempi.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Nel 1926 Agatha Christie scomparve misteriosamente per undici giorni.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Hercule Poirot è un detective inglese.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Miss Marple è un'anziana signorina che risolve i casi dal suo villaggio.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Agatha Christie ha scritto \"Uno studio in rosso\".",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Nel romanzo originale \"Dieci piccoli indiani\" nessuno dei dieci ospiti sopravvive.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Agatha Christie è nata nel Devon, in Inghilterra.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Darth Vader e Anakin Skywalker sono la stessa persona.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "In \"Una nuova speranza\" la spada laser di Luke è rossa.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Yoda compare già nel film del 1977, \"Una nuova speranza\".",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Il parsec, di cui parla Han Solo, è un'unità di misura del tempo.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "George Lucas ha diretto \"L'Impero colpisce ancora\".",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "La LEGO è un'azienda svedese.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Un mattoncino LEGO di oggi si incastra perfettamente con uno prodotto nel 1958.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Prima della plastica, la LEGO produceva giocattoli di legno.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Dungeons & Dragons è stato pubblicato per la prima volta negli anni Settanta.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "In D&D un 1 naturale sul d20 è sempre un successo critico.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Il Dungeon Master interpreta i mostri e i personaggi non giocanti.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Sherlock Holmes è stato creato da Arthur Conan Doyle.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Il beholder ha un solo occhio.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Il Monopoly è stato inventato in Italia.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "A scacchi si usano 16 pezzi per ciascun giocatore.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "In Cluedo tutti i sospettati sono uomini.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Pandemic è un gioco cooperativo, in cui tutti vincono o perdono insieme.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "La spada laser di Yoda ha la lama verde.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    }
+  ]
+}

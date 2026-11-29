@@ -1,0 +1,73 @@
+{
+  "titolo": "Scossa!",
+  "descrizione": "Sono tutti usciti dalla penna di Agatha Christie… tranne uno. Non dirlo!",
+  "regola": "Non scegliere il nome dell'unico tra questi 11 personaggi che NON è stato creato da Agatha Christie.",
+  "personaggi": [
+    {
+      "nome": "Hercule Poirot",
+      "ha_vinto_nobel": true,
+      "immagine": "https://wallpaperaccess.com/full/9051711.jpg",
+      "bio": "Detective belga dai baffi impeccabili e dalle \"celluline grigie\". Protagonista di decine di romanzi e racconti. Esordisce nel 1920 con \"Poirot a Styles Court\"."
+    },
+    {
+      "nome": "Miss Marple",
+      "ha_vinto_nobel": true,
+      "immagine": "https://actualitte.com/uploads/images/miss-marple-une-detective-en-fauteuil-au-coeur-du-village-67f668168c36e564503028.jpg",
+      "bio": "Anziana signorina del villaggio di St. Mary Mead che risolve i casi grazie alla sua profonda conoscenza della natura umana. Il suo primo romanzo è del 1930."
+    },
+    {
+      "nome": "Capitano Hastings",
+      "ha_vinto_nobel": true,
+      "immagine": "https://gobookmart.com/wp-content/uploads/2023/03/Forgotten-Detectives-of-Golden-Age-Mysteries-from-Books-1.jpg",
+      "bio": "Fedele amico di Poirot e voce narrante di molti dei suoi casi, a partire da \"Poirot a Styles Court\"."
+    },
+    {
+      "nome": "Ispettore Japp",
+      "ha_vinto_nobel": true,
+      "immagine": "https://static0.cbrimages.com/wordpress/wp-content/uploads/2025/07/poirot-and-inspector-japp-in-the-car-in-the-murder-of-roger-ackroyd.jpg",
+      "bio": "Ispettore Capo di Scotland Yard che collabora spesso con Poirot, a volte tra un battibecco e l'altro."
+    },
+    {
+      "nome": "Miss Silver",
+      "ha_vinto_nobel": false,
+      "immagine": "https://tse3.mm.bing.net/th/id/OIP.Yx4jCWnNSGxB6t2QtN4qmgHaEU?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "bio": "Un'anziana investigatrice che fa la maglia e risolve casi (praticamente la gemella di Miss Marple) uscita dalla penna di Patricia Wentworth."
+    },
+    {
+      "nome": "Tommy Beresford",
+      "ha_vinto_nobel": true,
+      "immagine": "https://tse4.mm.bing.net/th/id/OIP.8VqzRjh7P-MUTVQObs8DTgHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "bio": "Metà della coppia di investigatori dilettanti Tommy e Tuppence, protagonisti di più romanzi e di una raccolta di racconti."
+    },
+    {
+      "nome": "Tuppence Beresford",
+      "ha_vinto_nobel": true,
+      "immagine": "https://tse4.mm.bing.net/th/id/OIP.8VqzRjh7P-MUTVQObs8DTgHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "bio": "Prudence \"Tuppence\" Cowley, coraggiosa e intraprendente: sposa Tommy e forma con lui una coppia di detective."
+    },
+    {
+      "nome": "Ariadne Oliver",
+      "ha_vinto_nobel": true,
+      "immagine": "https://tse4.mm.bing.net/th/id/OIP.lUYb9yuLcQDKVqXaNeMrLwHaER?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "bio": "Scrittrice di gialli golosa di mele, alter ego ironico della stessa Christie, spesso al fianco di Poirot."
+    },
+    {
+      "nome": "Colonnello Race",
+      "ha_vinto_nobel": true,
+      "immagine": "https://i0.wp.com/bamfstyle.com/wp-content/uploads/2021/04/DOTN78HPTux-LS-Wine.jpg?ssl=1",
+      "bio": "Ufficiale dei servizi segreti britannici che compare in più romanzi, tra cui \"Assassinio sul Nilo\"."
+    },
+    {
+      "nome": "Parker Pyne",
+      "ha_vinto_nobel": true,
+      "immagine": "https://agathachristie.imgix.net/characters/Thumbnail_ParkerPyneCloseUp.jpg?auto=compress&format=png&fit=crop&q=65&w=1300&h=975",
+      "bio": "Ex funzionario statistico che apre un'agenzia per risolvere i problemi di infelicità altrui, protagonista di una raccolta di racconti del 1934."
+    },
+    {
+      "nome": "Harley Quin",
+      "ha_vinto_nobel": true,
+      "immagine": "https://tse3.mm.bing.net/th/id/OIP.iIlHXVpxCku0jK7KolspRgHaFj?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "bio": "Misterioso personaggio dal tocco soprannaturale, protagonista di racconti insieme al signor Satterthwaite."
+    }
+  ]
+}

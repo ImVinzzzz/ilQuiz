@@ -1,0 +1,658 @@
+{
+  "titolo": "Domande a Raffica",
+  "descrizione": "180 secondi, 50 domande, due opzioni. Guadagni 2.000 punti per ogni risposta corretta.",
+  "durata_secondi": 180,
+  "punti_per_risposta": 2000,
+  "domande": [
+    {
+      "testo": "Qual è il nome del detective belga creato da Agatha Christie?",
+      "risposte": [
+        {
+          "testo": "Hercule Poirot",
+          "corretta": true
+        },
+        {
+          "testo": "Jules Maigret",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "In quale villaggio vive Miss Marple?",
+      "risposte": [
+        {
+          "testo": "St Mary Mead",
+          "corretta": true
+        },
+        {
+          "testo": "Midsomer",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "\"Dieci piccoli indiani\" è ambientato su…",
+      "risposte": [
+        {
+          "testo": "Un'isola",
+          "corretta": true
+        },
+        {
+          "testo": "Un treno",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Quale dei due titoli è ambientato su un battello sul Nilo?",
+      "risposte": [
+        {
+          "testo": "Assassinio sull'Orient Express",
+          "corretta": false
+        },
+        {
+          "testo": "Assassinio sul Nilo",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Con quale pseudonimo Christie scrisse romanzi sentimentali?",
+      "risposte": [
+        {
+          "testo": "Mary Poppins",
+          "corretta": false
+        },
+        {
+          "testo": "Mary Westmacott",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Quale opera teatrale di Christie è in scena ininterrottamente a Londra dal 1952?",
+      "risposte": [
+        {
+          "testo": "Testimone d'accusa",
+          "corretta": false
+        },
+        {
+          "testo": "Trappola per topi",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Quale di questi titoli è di Agatha Christie?",
+      "risposte": [
+        {
+          "testo": "Un cavallo per la strega",
+          "corretta": true
+        },
+        {
+          "testo": "Il mastino dei Baskerville",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Chi sono Tommy e Tuppence?",
+      "risposte": [
+        {
+          "testo": "Due fratelli gemelli",
+          "corretta": false
+        },
+        {
+          "testo": "Una coppia di investigatori",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Il capitano Hastings è l'amico e assistente di…",
+      "risposte": [
+        {
+          "testo": "Poirot",
+          "corretta": true
+        },
+        {
+          "testo": "Miss Marple",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Poirot è celebre per le sue piccole cellule…",
+      "risposte": [
+        {
+          "testo": "Blu",
+          "corretta": false
+        },
+        {
+          "testo": "Grigie",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Chi è il padre di Luke Skywalker?",
+      "risposte": [
+        {
+          "testo": "Obi-Wan Kenobi",
+          "corretta": false
+        },
+        {
+          "testo": "Darth Vader",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Di che colore è la spada laser di Mace Windu?",
+      "risposte": [
+        {
+          "testo": "Viola",
+          "corretta": true
+        },
+        {
+          "testo": "Verde",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Come si chiama il pianeta desertico dove cresce Luke?",
+      "risposte": [
+        {
+          "testo": "Hoth",
+          "corretta": false
+        },
+        {
+          "testo": "Tatooine",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Qual è il pianeta ghiacciato de \"L'Impero colpisce ancora\"?",
+      "risposte": [
+        {
+          "testo": "Hoth",
+          "corretta": true
+        },
+        {
+          "testo": "Endor",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Di che razza è Chewbecca?",
+      "risposte": [
+        {
+          "testo": "Wookiee",
+          "corretta": true
+        },
+        {
+          "testo": "Ewok",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Chi pilota il Millennium Falcon insieme a Chewbecca?",
+      "risposte": [
+        {
+          "testo": "Luke Skywalker",
+          "corretta": false
+        },
+        {
+          "testo": "Han Solo",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Chi ha diretto il primo film di Star Wars del 1977?",
+      "risposte": [
+        {
+          "testo": "Steven Spielberg",
+          "corretta": false
+        },
+        {
+          "testo": "George Lucas",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Chi distrugge la prima Morte Nera?",
+      "risposte": [
+        {
+          "testo": "Luke Skywalker",
+          "corretta": true
+        },
+        {
+          "testo": "Lando Calrissian",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Quale tra questi due è il droide umanoide?",
+      "risposte": [
+        {
+          "testo": "R2-D2",
+          "corretta": false
+        },
+        {
+          "testo": "C-3PO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Come si chiama il piccolo protagonista di \"The Mandalorian\"?",
+      "risposte": [
+        {
+          "testo": "Grogu",
+          "corretta": true
+        },
+        {
+          "testo": "Yoda",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "In quale paese è nata la LEGO?",
+      "risposte": [
+        {
+          "testo": "Svezia",
+          "corretta": false
+        },
+        {
+          "testo": "Danimarca",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "\"Leg godt\", da cui deriva LEGO, in danese significa…",
+      "risposte": [
+        {
+          "testo": "Gioca bene",
+          "corretta": true
+        },
+        {
+          "testo": "Mattoni ad incastro",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Le mani delle minifigure LEGO hanno la forma di…",
+      "risposte": [
+        {
+          "testo": "Tenaglie",
+          "corretta": false
+        },
+        {
+          "testo": "Pinza a C",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Quanti bottoncini ha un classico mattoncino LEGO 2x4?",
+      "risposte": [
+        {
+          "testo": "8",
+          "corretta": true
+        },
+        {
+          "testo": "4",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Il primo parco LEGOLAND aprì nel 1968 a…",
+      "risposte": [
+        {
+          "testo": "Copenaghen",
+          "corretta": false
+        },
+        {
+          "testo": "Billund",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Quale linea LEGO è famosa per ingranaggi e motori?",
+      "risposte": [
+        {
+          "testo": "Duplo",
+          "corretta": false
+        },
+        {
+          "testo": "Technic",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "I mattoncini DUPLO rispetto a quelli classici sono…",
+      "risposte": [
+        {
+          "testo": "Più piccoli",
+          "corretta": false
+        },
+        {
+          "testo": "Più grandi",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Quale tema LEGO ha per eroi Kai, Cole, Jay e Zane?",
+      "risposte": [
+        {
+          "testo": "Nexo Knights",
+          "corretta": false
+        },
+        {
+          "testo": "Ninjago",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Chi è il protagonista di \"The LEGO Movie\" (2014)?",
+      "risposte": [
+        {
+          "testo": "Woody",
+          "corretta": false
+        },
+        {
+          "testo": "Emmet",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Con LEGO Mindstorms si costruiscono…",
+      "risposte": [
+        {
+          "testo": "Robot programmabili",
+          "corretta": true
+        },
+        {
+          "testo": "Orologi a pendolo",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Quante facce ha il dado più usato in D&D?",
+      "risposte": [
+        {
+          "testo": "20",
+          "corretta": true
+        },
+        {
+          "testo": "16",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "In D&D, gli HP indicano…",
+      "risposte": [
+        {
+          "testo": "I punti esperienza",
+          "corretta": false
+        },
+        {
+          "testo": "I punti ferita",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Come si chiama chi guida la partita di D&D?",
+      "risposte": [
+        {
+          "testo": "Narratore",
+          "corretta": false
+        },
+        {
+          "testo": "Dungeon Master",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Quale classe lancia incantesimi arcani?",
+      "risposte": [
+        {
+          "testo": "Mago",
+          "corretta": true
+        },
+        {
+          "testo": "Guerriero",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Quale NON è una razza giocabile del Manuale del Giocatore?",
+      "risposte": [
+        {
+          "testo": "Halfling",
+          "corretta": false
+        },
+        {
+          "testo": "Beholder",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Un 20 naturale in un tiro per colpire è un…",
+      "risposte": [
+        {
+          "testo": "Successo critico",
+          "corretta": true
+        },
+        {
+          "testo": "Fallimento critico",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Il beholder è famoso per i suoi molti…",
+      "risposte": [
+        {
+          "testo": "Occhi",
+          "corretta": true
+        },
+        {
+          "testo": "Tentacoli",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Quale di queste è un'ambientazione di D&D?",
+      "risposte": [
+        {
+          "testo": "Forgotten Realms",
+          "corretta": true
+        },
+        {
+          "testo": "Westeros",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Quale di questi è uno dei tre manuali base di D&D?",
+      "risposte": [
+        {
+          "testo": "Manuale dei Draghi Rossi",
+          "corretta": false
+        },
+        {
+          "testo": "Manuale dei Mostri",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Tiamat è un…",
+      "risposte": [
+        {
+          "testo": "Lich",
+          "corretta": false
+        },
+        {
+          "testo": "Drago",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "In Cluedo bisogna scoprire assassino, arma e…",
+      "risposte": [
+        {
+          "testo": "Movente",
+          "corretta": false
+        },
+        {
+          "testo": "Luogo",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Il Monopoly nasce…",
+      "risposte": [
+        {
+          "testo": "In Italia",
+          "corretta": false
+        },
+        {
+          "testo": "Negli Stati Uniti",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Quale tra i due è un gioco di conquista di territori?",
+      "risposte": [
+        {
+          "testo": "Risiko",
+          "corretta": true
+        },
+        {
+          "testo": "Dixit",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "In Catan si costruiscono…",
+      "risposte": [
+        {
+          "testo": "Strade e villaggi",
+          "corretta": true
+        },
+        {
+          "testo": "Fortezze e draghi",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Quale dei due si gioca con carte illustrate?",
+      "risposte": [
+        {
+          "testo": "Dixit",
+          "corretta": true
+        },
+        {
+          "testo": "Forza Quattro",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Il tabellone del Gioco dell'Oca ha forma di…",
+      "risposte": [
+        {
+          "testo": "Spirale",
+          "corretta": true
+        },
+        {
+          "testo": "Croce",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "La dama si gioca su una scacchiera di…",
+      "risposte": [
+        {
+          "testo": "64 caselle",
+          "corretta": true
+        },
+        {
+          "testo": "81 caselle",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "In Pandemic i giocatori sono…",
+      "risposte": [
+        {
+          "testo": "Cooperativi",
+          "corretta": true
+        },
+        {
+          "testo": "Avversari",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "In Ticket to Ride si costruiscono rotte…",
+      "risposte": [
+        {
+          "testo": "Aeree",
+          "corretta": false
+        },
+        {
+          "testo": "Ferroviarie",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "In Carcassonne si piazzano…",
+      "risposte": [
+        {
+          "testo": "Tessere",
+          "corretta": true
+        },
+        {
+          "testo": "Dadi",
+          "corretta": false
+        }
+      ]
+    }
+  ]
+}

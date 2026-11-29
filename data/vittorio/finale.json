@@ -1,0 +1,36 @@
+{
+  "titolo": "La Ghigliottina",
+  "soluzione": "DADO",
+  "coppie": [
+    {
+      "parola_a": "BRODO",
+      "parola_b": "PASTA",
+      "corretta": "BRODO"
+    },
+    {
+      "parola_a": "VITE",
+      "parola_b": "BULLONE",
+      "corretta": "BULLONE"
+    },
+    {
+      "parola_a": "TRUCCATO",
+      "parola_b": "STORTO",
+      "corretta": "TRUCCATO"
+    },
+    {
+      "parola_a": "CARLO MAGNO",
+      "parola_b": "GIULIO CESARE",
+      "corretta": "GIULIO CESARE"
+    },
+    {
+      "parola_a": "LANCIO",
+      "parola_b": "SALTO",
+      "corretta": "LANCIO"
+    }
+  ],
+  "indizi_note": "",
+  "titoloVittoria": "BRAVISSIMO!",
+  "messaggioVittoria": "Prova superata, Maestro! Buon compleanno, Vittorio!",
+  "titoloSconfitta": "Tiro salvezza fallito!",
+  "messaggioSconfitta": "Pazienza: il master sei tu e oggi è il tuo compleanno. Buon compleanno, Vittorio!"
+}
