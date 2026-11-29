@@ -333,17 +333,14 @@ function initM1() {
 
   // Bottone "Domanda successiva"
   document.getElementById('m1-btn-next').addEventListener('click', () => {
+    // L'ultima domanda mostra direttamente il bottone Manche 2 (vedi onClickAnno),
+    // quindi qui si arriva solo se esiste una domanda successiva.
+    if (m1State.indice + 1 >= m1State.domande.length) return;
     m1State.indice++;
-    if (m1State.indice < m1State.domande.length) {
-      rimuoviClassiAnno();
-      abilitaBottoniAnno(true);
-      document.getElementById('m1-btn-next').classList.add('hidden');
-      mostraDomandaM1();
-    } else {
-      // Fine M1 → bottone manche 2
-      document.getElementById('m1-btn-next').classList.add('hidden');
-      document.getElementById('m1-next-bar').classList.remove('hidden');
-    }
+    rimuoviClassiAnno();
+    abilitaBottoniAnno(true);
+    document.getElementById('m1-btn-next').classList.add('hidden');
+    mostraDomandaM1();
   });
 
   // Bottone passa a M2
@@ -390,7 +387,14 @@ function onClickAnno(e) {
     });
   }
 
-  // Mostra bottone "Domanda successiva" con fade
+  // Ultima domanda → abilita direttamente il bottone che apre la Manche 2
+  if (m1State.indice >= m1State.domande.length - 1) {
+    document.getElementById('m1-btn-next').classList.add('hidden');
+    document.getElementById('m1-next-bar').classList.remove('hidden');
+    return;
+  }
+
+  // Altrimenti mostra bottone "Domanda successiva" con fade
   const btnNext = document.getElementById('m1-btn-next');
   btnNext.classList.remove('hidden');
   btnNext.style.opacity = '0';
@@ -1143,7 +1147,6 @@ function fineGhigliottina(vittoria) {
     if (loseMsgEl) {
       loseMsgEl.textContent = messaggioSconfitta;
     }
-    document.getElementById("lose-score").textContent = punteggioTotale.toLocaleString("it-IT");
     mostraSchermata("screen-lose");
   }
 }
