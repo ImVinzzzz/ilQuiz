@@ -165,7 +165,7 @@
           "icona": "fa-d-and-d",
           "punti": 1000,
           "immagine": "assets/images/vittorio/wirsopasho.jpg",
-          "domanda": "Come si chiama la "tua" compagnia di avventurieri?",
+          "domanda": "Come si chiama la \"tua\" compagnia di avventurieri?",
           "risposte": [
             {
               "testo": "A. Compagnia dell'Anello",
