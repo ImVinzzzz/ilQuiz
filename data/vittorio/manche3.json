@@ -162,7 +162,7 @@
       "materie": [
         {
           "nome": "Quelli di Wirsopasho",
-          "icona": "fa-d-and-d",
+          "icona": "fa-dungeon",
           "punti": 1000,
           "immagine": "assets/images/vittorio/wirsopasho.jpg",
           "domanda": "Come si chiama la \"tua\" compagnia di avventurieri?",
@@ -212,9 +212,9 @@
         },
         {
           "nome": "Star Wars",
-          "icona": "fa-empire",
+          "icona": "fa-bolt",
           "punti": 3000,
-          "immagine": "",
+          "immagine": "https://wallpaperaccess.com/full/488250.jpg",
           "domanda": "Quanti anni ha Yoda quando muore ne \"Il ritorno dello Jedi\"?",
           "risposte": [
             {
@@ -239,7 +239,7 @@
           "nome": "Giochi da tavolo",
           "icona": "fa-dice",
           "punti": 3000,
-          "immagine": "https://a.cdn-hotels.com/gdcs/production69/d792/8a52cd9a-4d9a-40f9-8ab5-bf42c77e790f.jpg",
+          "immagine": "https://www.claudiocorcione.com/wp-content/uploads/2020/05/Essen-06.jpg",
           "domanda": "In quale città tedesca si tiene ogni anno SPIEL, la più grande fiera di giochi da tavolo?",
           "risposte": [
             {
@@ -262,7 +262,7 @@
         },
         {
           "nome": "Lego",
-          "icona": "fa-diamond",
+          "icona": "fa-cubes",
           "punti": 2000,
           "immagine": "https://wallpaperaccess.com/full/3018767.jpg",
           "domanda": "Con quale tipo di plastica sono fatti i mattoncini LEGO?",
