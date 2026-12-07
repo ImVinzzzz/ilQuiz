@@ -1,0 +1,333 @@
+{
+  "titolo": "Vero o Falso?",
+  "descrizione": "90 secondi, 25 domande, VERO o FALSO. Guadagni 2.000 punti per ogni risposta corretta. Niente suoni, mantieni la concentrazione!",
+  "durata_secondi": 90,
+  "punti_per_risposta": 2000,
+  "domande": [
+    {
+      "testo": "Il titolo ufficiale della canzone di Modugno è \"Volare\".",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "\"Outing\" e \"coming out\" significano esattamente la stessa cosa.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Il cubo di Rubik ha più di un miliardo di miliardi di combinazioni.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "In \"Twin Peaks\" l'agente Dale Cooper adora il caffè.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "La Gioconda fu rubata dal Louvre da un italiano, Vincenzo Peruggia.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Il sudoku moderno è stato inventato in Giappone.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Jessica Fletcher è una poliziotta in pensione.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "\"Orange Is the New Black\" si svolge in un carcere femminile.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Fabrizio De André era nato a Milano.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "\"Romanzo criminale\" è ispirato alla Banda della Magliana.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Lucio Dalla ha vinto il Festival di Sanremo da cantante in gara.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "I Måneskin hanno vinto l'Eurovision nel 2021.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "\"Breaking Bad\" è ambientata a Los Angeles.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Harvey Milk fu tra i primi politici dichiaratamente gay eletti in California.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Mia Martini e Loredana Bertè erano cugine.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "La frase \"Elementare, Watson\" compare tale e quale nei racconti di Conan Doyle.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Nell'antica Roma si cucinava abitualmente con il pomodoro.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "La pizza Margherita richiama i colori della bandiera italiana.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Scotland Yard indica la polizia metropolitana di Londra.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "La legge Cirinnà ha introdotto in Italia il matrimonio egualitario.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "L'identità di Jack lo Squartatore è stata accertata da un tribunale.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": false
+        },
+        {
+          "testo": "FALSO",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Toto Cutugno vinse l'Eurovision nel 1990.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "La griglia del sudoku classico ha 81 caselle.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "I primi puzzle erano carte geografiche.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "La prima bandiera arcobaleno di Gilbert Baker aveva otto colori.",
+      "risposte": [
+        {
+          "testo": "VERO",
+          "corretta": true
+        },
+        {
+          "testo": "FALSO",
+          "corretta": false
+        }
+      ]
+    }
+  ]
+}

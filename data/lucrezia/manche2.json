@@ -1,0 +1,73 @@
+{
+  "titolo": "Scossa!",
+  "descrizione": "Hanno tutti vinto il Festival di Sanremo… tranne uno. Non dirlo!",
+  "regola": "Non scegliere il nome dell'unico tra questi 11 artisti che NON ha mai vinto il Festival di Sanremo.",
+  "personaggi": [
+    {
+      "nome": "Måneskin",
+      "ha_vinto_nobel": true,
+      "immagine": "https://dynamicmedia.livenationinternational.com/s/c/l/d67384e2-11dc-4280-801c-74fa8eba87a3.jpg",
+      "bio": "Vincono nel 2021 con \"Zitti e buoni\" e pochi mesi dopo trionfano all'Eurovision."
+    },
+    {
+      "nome": "Arisa",
+      "ha_vinto_nobel": true,
+      "immagine": "https://tse4.mm.bing.net/th/id/OIP.iwWOpZs46CisLF69F7f33AHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+      "bio": "Vince nel 2014 con \"Controvento\"."
+    },
+    {
+      "nome": "Mahmood",
+      "ha_vinto_nobel": true,
+      "immagine": "https://vertigomag.co.uk/wp-content/uploads/2022/02/Blanco-Mahmood-Win-Sanremo-Festival-2022.jpg",
+      "bio": "Vince nel 2019 con \"Soldi\" e bissa nel 2022, con Blanco, grazie a \"Brividi\"."
+    },
+    {
+      "nome": "Giorgia",
+      "ha_vinto_nobel": true,
+      "immagine": "https://static.open.online/wp-content/uploads/2025/02/festival-sanremo-2025-pagelle-finale.jpeg",
+      "bio": "Vince nel 1995 con \"Come saprei\"."
+    },
+    {
+      "nome": "Diodato",
+      "ha_vinto_nobel": true,
+      "immagine": "https://www.24emilia.com/wp-content/uploads/2020/02/diodato_vince.jpg",
+      "bio": "Vince nel 2020 con \"Fai rumore\"."
+    },
+    {
+      "nome": "Elodie",
+      "ha_vinto_nobel": false,
+      "immagine": "https://staticfanpage.akamaized.net/wp-content/uploads/sites/33/2025/02/elodie-coreografia-sanremo.jpg",
+      "bio": "Scossa! Ha partecipato più volte, anche con \"Andromeda\" e \"Due\", ma il Festival non l'ha mai vinto."
+    },
+    {
+      "nome": "Emma",
+      "ha_vinto_nobel": true,
+      "immagine": "https://www.melodicamente.com/wp-content/uploads/2012/02/139301921.jpg",
+      "bio": "Vince nel 2012 con \"Non è l'inferno\"."
+    },
+    {
+      "nome": "Francesco Gabbani",
+      "ha_vinto_nobel": true,
+      "immagine": "https://images2-wpc.corriereobjects.it/ZfCi4kprV5bBX8nAEZF-CwCHfBc=/fit-in/2560x1707/style.corriere.it/assets/uploads/2025/02/GettyImages-641955332-scaled.jpg",
+      "bio": "Vince nel 2017 con \"Occidentali's Karma\", scimmia compresa."
+    },
+    {
+      "nome": "Elisa",
+      "ha_vinto_nobel": true,
+      "immagine": "https://staticfanpage.akamaized.net/wp-content/uploads/sites/33/2022/02/elisa-vestito-bianco-sanremo-2022-terza-serata.jpg",
+      "bio": "Vince nel 2001 con \"Luce (tramonti a nord est)\"."
+    },
+    {
+      "nome": "Marco Mengoni",
+      "ha_vinto_nobel": true,
+      "immagine": "https://media.gqitalia.it/photos/63e847fa4a1101d698d67502/16:9/w_2560%2Cc_limit/GettyImages-1465161491%2520marco%2520mengoni.jpeg",
+      "bio": "Vince nel 2013 con \"L'essenziale\" e di nuovo nel 2023 con \"Due vite\"."
+    },
+    {
+      "nome": "Angelina Mango",
+      "ha_vinto_nobel": true,
+      "immagine": "https://static.euronews.com/articles/stories/08/23/22/10/1920x1080_cmsv2_4726e891-86b4-57e4-aeaf-c7b0c86e8040-8232210.jpg",
+      "bio": "Vince nel 2024 con \"La noia\"."
+    }
+  ]
+}

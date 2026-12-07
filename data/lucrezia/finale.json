@@ -1,0 +1,36 @@
+{
+  "titolo": "La Ghigliottina",
+  "soluzione": "CHIAVE",
+  "coppie": [
+    {
+      "parola_a": "IMPUTATO",
+      "parola_b": "TESTIMONE",
+      "corretta": "TESTIMONE"
+    },
+    {
+      "parola_a": "VIOLINO",
+      "parola_b": "VIOLONCELLO",
+      "corretta": "VIOLINO"
+    },
+    {
+      "parola_a": "SCRITTURA",
+      "parola_b": "LETTURA",
+      "corretta": "LETTURA"
+    },
+    {
+      "parola_a": "VOLTA",
+      "parola_b": "SOFFITTO",
+      "corretta": "VOLTA"
+    },
+    {
+      "parola_a": "FRANCESE",
+      "parola_b": "INGLESE",
+      "corretta": "INGLESE"
+    }
+  ],
+  "indizi_note": "Testimone chiave, chiave di violino, chiave di lettura, chiave di volta, chiave inglese.",
+  "titoloVittoria": "CASO RISOLTO!",
+  "messaggioVittoria": "Complimenti, detective Lucrezia: nessun enigma ti resiste!",
+  "titoloSconfitta": "Caso ancora aperto…",
+  "messaggioSconfitta": "Il colpevole è scappato, ma la cena è ancora in tavola. Alla prossima indagine, Lucrezia!"
+}
