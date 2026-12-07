@@ -1,0 +1,658 @@
+{
+  "titolo": "Domande a Raffica",
+  "descrizione": "180 secondi, 50 domande, due opzioni. Guadagni 2.000 punti per ogni risposta corretta.",
+  "durata_secondi": 180,
+  "punti_per_risposta": 2000,
+  "domande": [
+    {
+      "testo": "Dove avvenne la grande rapina al treno del 1963?",
+      "risposte": [
+        {
+          "testo": "Inghilterra",
+          "corretta": true
+        },
+        {
+          "testo": "Francia",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "La serie originale \"CSI\" è ambientata a…",
+      "risposte": [
+        {
+          "testo": "Chicago",
+          "corretta": false
+        },
+        {
+          "testo": "Las Vegas",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Chi cantava \"A far l'amore comincia tu\"?",
+      "risposte": [
+        {
+          "testo": "Raffaella Carrà",
+          "corretta": true
+        },
+        {
+          "testo": "Rita Pavone",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "La poetessa Saffo visse sull'isola di…",
+      "risposte": [
+        {
+          "testo": "Creta",
+          "corretta": false
+        },
+        {
+          "testo": "Lesbo",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Quando cade la Giornata contro l'omolesbobitransfobia?",
+      "risposte": [
+        {
+          "testo": "17 maggio",
+          "corretta": true
+        },
+        {
+          "testo": "28 giugno",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Freddie Mercury era la voce dei…",
+      "risposte": [
+        {
+          "testo": "Genesis",
+          "corretta": false
+        },
+        {
+          "testo": "Queen",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Qual è un anagramma di ATTORE?",
+      "risposte": [
+        {
+          "testo": "TEATRO",
+          "corretta": true
+        },
+        {
+          "testo": "RITRATTO",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Per quale reato fu infine condannato Al Capone?",
+      "risposte": [
+        {
+          "testo": "Evasione fiscale",
+          "corretta": true
+        },
+        {
+          "testo": "Omicidio",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "In quale città agì Jack lo Squartatore?",
+      "risposte": [
+        {
+          "testo": "Dublino",
+          "corretta": false
+        },
+        {
+          "testo": "Londra",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "L'ingrediente principale del guacamole è…",
+      "risposte": [
+        {
+          "testo": "Zucchina",
+          "corretta": false
+        },
+        {
+          "testo": "Avocado",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "\"Caruso\" è di…",
+      "risposte": [
+        {
+          "testo": "Gino Paoli",
+          "corretta": false
+        },
+        {
+          "testo": "Lucio Dalla",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Qual è il soprannome di Mina?",
+      "risposte": [
+        {
+          "testo": "L'Aquila di Ligonchio",
+          "corretta": false
+        },
+        {
+          "testo": "La Tigre di Cremona",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Programma Rai che dal 1989 si occupa di persone scomparse:",
+      "risposte": [
+        {
+          "testo": "Un giorno in pretura",
+          "corretta": false
+        },
+        {
+          "testo": "Chi l'ha visto?",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "In quale città viene trasferito Rocco Schiavone?",
+      "risposte": [
+        {
+          "testo": "Aosta",
+          "corretta": true
+        },
+        {
+          "testo": "Trieste",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Chi ha vinto Sanremo 2025?",
+      "risposte": [
+        {
+          "testo": "Olly",
+          "corretta": true
+        },
+        {
+          "testo": "Lucio Corsi",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Primo Paese al mondo a legalizzare il matrimonio egualitario:",
+      "risposte": [
+        {
+          "testo": "Danimarca",
+          "corretta": false
+        },
+        {
+          "testo": "Paesi Bassi",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Cosa NON va nella carbonara tradizionale?",
+      "risposte": [
+        {
+          "testo": "La panna",
+          "corretta": true
+        },
+        {
+          "testo": "Il pecorino",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "La Q di LGBTQ+ sta per…",
+      "risposte": [
+        {
+          "testo": "Queer",
+          "corretta": true
+        },
+        {
+          "testo": "Quiet",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Quanti quadratini colorati ha un cubo di Rubik 3×3?",
+      "risposte": [
+        {
+          "testo": "54",
+          "corretta": true
+        },
+        {
+          "testo": "48",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "\"La Settimana Enigmistica\" esce dal…",
+      "risposte": [
+        {
+          "testo": "1956",
+          "corretta": false
+        },
+        {
+          "testo": "1932",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Quale teatro ospita il Festival di Sanremo?",
+      "risposte": [
+        {
+          "testo": "Petruzzelli",
+          "corretta": false
+        },
+        {
+          "testo": "Ariston",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Il tenente Colombo è famoso per…",
+      "risposte": [
+        {
+          "testo": "L'impermeabile stropicciato",
+          "corretta": true
+        },
+        {
+          "testo": "Il papillon",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Il professore di chimica di \"Breaking Bad\" è…",
+      "risposte": [
+        {
+          "testo": "Jesse Pinkman",
+          "corretta": false
+        },
+        {
+          "testo": "Walter White",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Nel sudoku classico si usano i numeri da 1 a…",
+      "risposte": [
+        {
+          "testo": "9",
+          "corretta": true
+        },
+        {
+          "testo": "12",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "I protagonisti di \"Mindhunter\" lavorano per…",
+      "risposte": [
+        {
+          "testo": "La CIA",
+          "corretta": false
+        },
+        {
+          "testo": "L'FBI",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Che lavoro fa Dexter Morgan di giorno?",
+      "risposte": [
+        {
+          "testo": "Analista di tracce di sangue",
+          "corretta": true
+        },
+        {
+          "testo": "Medico di famiglia",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "In \"Le regole del delitto perfetto\", Annalise Keating è…",
+      "risposte": [
+        {
+          "testo": "Detective",
+          "corretta": false
+        },
+        {
+          "testo": "Avvocata e docente",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Quale dipinto fu rubato dal Louvre nel 1911?",
+      "risposte": [
+        {
+          "testo": "La Gioconda",
+          "corretta": true
+        },
+        {
+          "testo": "La Libertà che guida il popolo",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Chi conduceva \"Blu notte\"?",
+      "risposte": [
+        {
+          "testo": "Alberto Angela",
+          "corretta": false
+        },
+        {
+          "testo": "Carlo Lucarelli",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "\"Albachiara\" è di…",
+      "risposte": [
+        {
+          "testo": "Vasco Rossi",
+          "corretta": true
+        },
+        {
+          "testo": "Ligabue",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Con \"La solitudine\" si fece conoscere…",
+      "risposte": [
+        {
+          "testo": "Giorgia",
+          "corretta": false
+        },
+        {
+          "testo": "Laura Pausini",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Il commissario Montalbano lavora a…",
+      "risposte": [
+        {
+          "testo": "Vigàta",
+          "corretta": true
+        },
+        {
+          "testo": "Corleone",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Ne \"La casa di carta\" i rapinatori usano nomi di…",
+      "risposte": [
+        {
+          "testo": "Pianeti",
+          "corretta": false
+        },
+        {
+          "testo": "Città",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "In \"Only Murders in the Building\" i protagonisti realizzano…",
+      "risposte": [
+        {
+          "testo": "Un fumetto",
+          "corretta": false
+        },
+        {
+          "testo": "Un podcast",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Come si chiama l'investigatore belga di Agatha Christie?",
+      "risposte": [
+        {
+          "testo": "Jules Maigret",
+          "corretta": false
+        },
+        {
+          "testo": "Hercule Poirot",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Alan Turing contribuì a decifrare…",
+      "risposte": [
+        {
+          "testo": "I codici di Enigma",
+          "corretta": true
+        },
+        {
+          "testo": "La scrittura Lineare B",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "\"Pensiero stupendo\" è un successo di…",
+      "risposte": [
+        {
+          "testo": "Patty Pravo",
+          "corretta": true
+        },
+        {
+          "testo": "Ornella Vanoni",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "\"Nel blu, dipinto di blu\" è di…",
+      "risposte": [
+        {
+          "testo": "Domenico Modugno",
+          "corretta": true
+        },
+        {
+          "testo": "Claudio Villa",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Chi portò all'Italia la prima vittoria all'Eurovision, nel 1964?",
+      "risposte": [
+        {
+          "testo": "Iva Zanicchi",
+          "corretta": false
+        },
+        {
+          "testo": "Gigliola Cinquetti",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Una parola che si legge uguale al contrario è un…",
+      "risposte": [
+        {
+          "testo": "Anagramma",
+          "corretta": false
+        },
+        {
+          "testo": "Palindromo",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "L'inventore del cubo di Rubik è…",
+      "risposte": [
+        {
+          "testo": "Polacco",
+          "corretta": false
+        },
+        {
+          "testo": "Ungherese",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Chi interpreta Sherlock nella serie BBC?",
+      "risposte": [
+        {
+          "testo": "Benedict Cumberbatch",
+          "corretta": true
+        },
+        {
+          "testo": "Martin Freeman",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "In quale mese si celebra il Pride Month?",
+      "risposte": [
+        {
+          "testo": "Giugno",
+          "corretta": true
+        },
+        {
+          "testo": "Settembre",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Chi era la \"saponificatrice di Correggio\"?",
+      "risposte": [
+        {
+          "testo": "Rina Fort",
+          "corretta": false
+        },
+        {
+          "testo": "Leonarda Cianciulli",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Quale videogioco a incastri creò Aleksej Pažitnov?",
+      "risposte": [
+        {
+          "testo": "Tetris",
+          "corretta": true
+        },
+        {
+          "testo": "Arkanoid",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "In quale Paese il test del DNA fu usato per la prima volta in un'indagine per omicidio?",
+      "risposte": [
+        {
+          "testo": "Regno Unito",
+          "corretta": true
+        },
+        {
+          "testo": "Giappone",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "Nick e Charlie sono i protagonisti di…",
+      "risposte": [
+        {
+          "testo": "Sex Education",
+          "corretta": false
+        },
+        {
+          "testo": "Heartstopper",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Il primo cruciverba moderno, nel 1913, uscì su…",
+      "risposte": [
+        {
+          "testo": "Una rivista di Parigi",
+          "corretta": false
+        },
+        {
+          "testo": "Un giornale di New York",
+          "corretta": true
+        }
+      ]
+    },
+    {
+      "testo": "Chi racconta il podcast \"Indagini\" del Post?",
+      "risposte": [
+        {
+          "testo": "Stefano Nazzi",
+          "corretta": true
+        },
+        {
+          "testo": "Carlo Lucarelli",
+          "corretta": false
+        }
+      ]
+    },
+    {
+      "testo": "\"La cura\" è di…",
+      "risposte": [
+        {
+          "testo": "Franco Battiato",
+          "corretta": true
+        },
+        {
+          "testo": "Francesco Guccini",
+          "corretta": false
+        }
+      ]
+    }
+  ]
+}

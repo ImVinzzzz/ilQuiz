@@ -1,0 +1,316 @@
+{
+  "titolo": "Quante ne Sai?",
+  "descrizione": "Scegli l'argomento, supera due round di domande e accumula punti!",
+  "rounds": [
+    {
+      "titolo": "Quante ne Sai? 1",
+      "materie": [
+        {
+          "nome": "Serie crime",
+          "icona": "fa-tv",
+          "punti": 1000,
+          "immagine": "",
+          "domanda": "In quale cittadina vive Jessica Fletcher, \"La signora in giallo\"?",
+          "risposte": [
+            {
+              "testo": "A. Twin Peaks",
+              "corretta": false
+            },
+            {
+              "testo": "B. Broadchurch",
+              "corretta": false
+            },
+            {
+              "testo": "C. Cabot Cove",
+              "corretta": true
+            },
+            {
+              "testo": "D. Midsomer",
+              "corretta": false
+            }
+          ]
+        },
+        {
+          "nome": "True crime",
+          "icona": "fa-fingerprint",
+          "punti": 4000,
+          "immagine": "",
+          "domanda": "Nel 1971 un dirottatore si lanciò da un aereo col paracadute e 200.000 dollari, senza essere mai identificato. Con quale nome è noto?",
+          "risposte": [
+            {
+              "testo": "A. D.B. Cooper",
+              "corretta": true
+            },
+            {
+              "testo": "B. Frank Abagnale",
+              "corretta": false
+            },
+            {
+              "testo": "C. John Dillinger",
+              "corretta": false
+            },
+            {
+              "testo": "D. Ronnie Biggs",
+              "corretta": false
+            }
+          ]
+        },
+        {
+          "nome": "Musica italiana",
+          "icona": "fa-music",
+          "punti": 3000,
+          "immagine": "",
+          "domanda": "Chi cantò \"Almeno tu nell'universo\" a Sanremo 1989?",
+          "risposte": [
+            {
+              "testo": "A. Loredana Bertè",
+              "corretta": false
+            },
+            {
+              "testo": "B. Fiorella Mannoia",
+              "corretta": false
+            },
+            {
+              "testo": "C. Anna Oxa",
+              "corretta": false
+            },
+            {
+              "testo": "D. Mia Martini",
+              "corretta": true
+            }
+          ]
+        },
+        {
+          "nome": "Puzzle",
+          "icona": "fa-puzzle-piece",
+          "punti": 3000,
+          "immagine": "",
+          "domanda": "Chi è considerato l'inventore del puzzle, intorno al 1760, con mappe incollate su legno e ritagliate?",
+          "risposte": [
+            {
+              "testo": "A. Thomas Chippendale",
+              "corretta": false
+            },
+            {
+              "testo": "B. John Spilsbury",
+              "corretta": true
+            },
+            {
+              "testo": "C. Charles Babbage",
+              "corretta": false
+            },
+            {
+              "testo": "D. Lewis Carroll",
+              "corretta": false
+            }
+          ]
+        },
+        {
+          "nome": "Mondo LGBT+",
+          "icona": "fa-rainbow",
+          "punti": 2000,
+          "immagine": "",
+          "domanda": "Quali colori compongono la bandiera dell'orgoglio transgender?",
+          "risposte": [
+            {
+              "testo": "A. Rosa, giallo e azzurro",
+              "corretta": false
+            },
+            {
+              "testo": "B. Viola, bianco e verde",
+              "corretta": false
+            },
+            {
+              "testo": "C. Azzurro, rosa e bianco",
+              "corretta": true
+            },
+            {
+              "testo": "D. Rosa, viola e blu",
+              "corretta": false
+            }
+          ]
+        },
+        {
+          "nome": "A tavola",
+          "icona": "fa-utensils",
+          "punti": 2000,
+          "immagine": "",
+          "domanda": "Quale formaggio si usa nella ricetta classica del tiramisù?",
+          "risposte": [
+            {
+              "testo": "A. Ricotta",
+              "corretta": false
+            },
+            {
+              "testo": "B. Mascarpone",
+              "corretta": true
+            },
+            {
+              "testo": "C. Stracchino",
+              "corretta": false
+            },
+            {
+              "testo": "D. Robiola",
+              "corretta": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titolo": "Quante ne Sai? 2",
+      "materie": [
+        {
+          "nome": "Lucrezie celebri",
+          "icona": "fa-crown",
+          "punti": 1000,
+          "immagine": "",
+          "domanda": "Sposando Alfonso d'Este, di quale città divenne duchessa Lucrezia Borgia?",
+          "risposte": [
+            {
+              "testo": "A. Mantova",
+              "corretta": false
+            },
+            {
+              "testo": "B. Urbino",
+              "corretta": false
+            },
+            {
+              "testo": "C. Ferrara",
+              "corretta": true
+            },
+            {
+              "testo": "D. Parma",
+              "corretta": false
+            }
+          ]
+        },
+        {
+          "nome": "Codici e delitti",
+          "icona": "fa-user-secret",
+          "punti": 4000,
+          "immagine": "",
+          "domanda": "In che anno un gruppo di appassionati ha decifrato il \"cifrario 340\" del killer dello Zodiaco?",
+          "risposte": [
+            {
+              "testo": "A. 1979",
+              "corretta": false
+            },
+            {
+              "testo": "B. 1998",
+              "corretta": false
+            },
+            {
+              "testo": "C. 2009",
+              "corretta": false
+            },
+            {
+              "testo": "D. 2020",
+              "corretta": true
+            }
+          ]
+        },
+        {
+          "nome": "Serie TV",
+          "icona": "fa-handcuffs",
+          "punti": 3000,
+          "immagine": "",
+          "domanda": "In \"Killing Eve\", con quale nome è conosciuta l'assassina inseguita da Eve Polastri?",
+          "risposte": [
+            {
+              "testo": "A. Villanelle",
+              "corretta": true
+            },
+            {
+              "testo": "B. Nikita",
+              "corretta": false
+            },
+            {
+              "testo": "C. Mariposa",
+              "corretta": false
+            },
+            {
+              "testo": "D. Vipera",
+              "corretta": false
+            }
+          ]
+        },
+        {
+          "nome": "Cantautori",
+          "icona": "fa-microphone-lines",
+          "punti": 3000,
+          "immagine": "",
+          "domanda": "Quale album di Fabrizio De André è ispirato all'\"Antologia di Spoon River\"?",
+          "risposte": [
+            {
+              "testo": "A. Storia di un impiegato",
+              "corretta": false
+            },
+            {
+              "testo": "B. Non al denaro non all'amore né al cielo",
+              "corretta": true
+            },
+            {
+              "testo": "C. Rimini",
+              "corretta": false
+            },
+            {
+              "testo": "D. Crêuza de mä",
+              "corretta": false
+            }
+          ]
+        },
+        {
+          "nome": "Rompicapo",
+          "icona": "fa-shapes",
+          "punti": 2000,
+          "immagine": "",
+          "domanda": "Da quanti pezzi è composto il tangram?",
+          "risposte": [
+            {
+              "testo": "A. 5",
+              "corretta": false
+            },
+            {
+              "testo": "B. 6",
+              "corretta": false
+            },
+            {
+              "testo": "C. 7",
+              "corretta": true
+            },
+            {
+              "testo": "D. 9",
+              "corretta": false
+            }
+          ]
+        },
+        {
+          "nome": "Cinema queer",
+          "icona": "fa-film",
+          "punti": 2000,
+          "immagine": "",
+          "domanda": "Chi ha diretto \"Le fate ignoranti\" e \"Mine vaganti\"?",
+          "risposte": [
+            {
+              "testo": "A. Ferzan Özpetek",
+              "corretta": true
+            },
+            {
+              "testo": "B. Luca Guadagnino",
+              "corretta": false
+            },
+            {
+              "testo": "C. Gianni Amelio",
+              "corretta": false
+            },
+            {
+              "testo": "D. Paolo Virzì",
+              "corretta": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

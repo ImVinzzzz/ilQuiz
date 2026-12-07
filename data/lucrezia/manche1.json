@@ -1,0 +1,62 @@
+{
+  "titolo": "Correva l'Anno",
+  "descrizione": "Quattro anni, dieci domande tra delitti, diritti e canzoni.\nScegli l'anno giusto!",
+  "anni": [
+    1969,
+    1978,
+    1990,
+    2016
+  ],
+  "domande": [
+    {
+      "testo": "A New York la rivolta allo Stonewall Inn segna la nascita del moderno movimento LGBT+.",
+      "risposta": "1969",
+      "risposta_corretta_tra_anni": "1969"
+    },
+    {
+      "testo": "L'Italia approva la legge Cirinnà, che introduce le unioni civili tra persone dello stesso sesso.",
+      "risposta": "2016",
+      "risposta_corretta_tra_anni": "2016"
+    },
+    {
+      "testo": "Debutta negli Stati Uniti \"Twin Peaks\": tutti si chiedono chi abbia ucciso Laura Palmer.",
+      "risposta": "1990",
+      "risposta_corretta_tra_anni": "1990"
+    },
+    {
+      "testo": "Rino Gaetano porta \"Gianna\" sul palco di Sanremo.",
+      "risposta": "1978",
+      "risposta_corretta_tra_anni": "1978"
+    },
+    {
+      "testo": "Il killer dello Zodiaco invia ai giornali californiani il suo primo messaggio cifrato.",
+      "risposta": "1969",
+      "risposta_corretta_tra_anni": "1969"
+    },
+    {
+      "testo": "Dall'Isabella Stewart Gardner Museum di Boston spariscono 13 opere: un furto ancora irrisolto.",
+      "risposta": "1990",
+      "risposta_corretta_tra_anni": "1990"
+    },
+    {
+      "testo": "A San Francisco sventola per la prima volta la bandiera arcobaleno disegnata da Gilbert Baker.",
+      "risposta": "1978",
+      "risposta_corretta_tra_anni": "1978"
+    },
+    {
+      "testo": "L'OMS cancella l'omosessualità dall'elenco delle malattie mentali.",
+      "risposta": "1990",
+      "risposta_corretta_tra_anni": "1990"
+    },
+    {
+      "testo": "Debutta \"American Crime Story\", con la stagione dedicata al caso O.J. Simpson.",
+      "risposta": "2016",
+      "risposta_corretta_tra_anni": "2016"
+    },
+    {
+      "testo": "In Florida viene arrestato per l'ultima volta il serial killer Ted Bundy.",
+      "risposta": "1978",
+      "risposta_corretta_tra_anni": "1978"
+    }
+  ]
+}
